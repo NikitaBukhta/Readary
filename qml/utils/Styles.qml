@@ -49,7 +49,10 @@ QtObject {
         readonly property int sm: 4
         readonly property int md: 5
         readonly property int lg: 6
+        readonly property int xl: 10
     }
+
+    readonly property real captionLetterSpacing: 0.8
 
     readonly property FontSizeSpec fontSize: FontSizeSpec {}
     readonly property FontWeightSpec fontWeight: FontWeightSpec {}

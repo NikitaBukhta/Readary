@@ -16,7 +16,7 @@ qml/
     mainPage/
       MainPage.qml                 Home/dashboard
       WelcomeHeader.qml            Greeting block
-      GoalCard.qml                 Monthly-goal card with progress ring
+      GoalCard.qml                 A random goal in progress with a progress ring, or a "set a goal" prompt; a tap opens GoalsPage
       CurrentlyReadingSection.qml  Horizontal list of "InProgress" books
       ReadingBookCard.qml          Card delegate used in the section above
       CategoriesSection.qml        Three category rows
@@ -26,6 +26,11 @@ qml/
       ProfilePage.qml              Reader level + the section list, bound to ProfileController
       ProfileHeaderCard.qml        Avatar + reader level + "N books read"
       ProfileMenuRow.qml           One section row; dimmed and inert when its page does not exist yet
+    goalsPage/
+      GoalsPage.qml                "+" toggles NewGoalForm; current goals, then past ones — bound to GoalsController
+      NewGoalForm.qml              Metric, then a Google-Calendar-style repeat: Day/Week/Month/Year × every N, start, ends never / on a date / after N times; or a one-off span
+      GoalProgressCard.qml         One goal: title + period, bar + count, pace line; "⋮" delete menu, −/+ for hand-counted goals
+      GoalsEmptyState.qml          No active goal: one-tap presets + "Create your own"
     readingStatisticsPage/
       ReadingStatisticsPage.qml    Whole-library statistics, bound to ReadingStatisticsController.statistics; reached from ProfilePage, so it carries a back arrow
       PeriodSelector.qml           Current-period chip opening an ActionMenu of Day / Week / Month / Year / All time / Custom + the dates it covers
@@ -73,6 +78,8 @@ qml/
       FilterButton.qml             Funnel button that opens FilterSheet; shows the active-criteria count
     input/
       AppSearchField.qml           Pill-shaped text field with magnifier glyph
+      ChoiceRow.qml                Equal-width FilterChips, one of which is `current`; emits picked(value)
+      NumberStepper.qml            − value + between `from` and `to`; the form's "every N" and "N times"
       FormField.qml                FieldLabel + filled input box; single-line or multiline, optional digits-only
       FieldLabel.qml               Caption above a form input
       RangeField.qml               From/to numeric pair used by the filter sheet (pages, year, rating)
@@ -278,7 +285,13 @@ Vertical scroll. Layout (top → bottom):
 
 1. `WelcomeHeader` — greeting + app title.
 2. `AppSearchField` — bound two-way to `BookController.searchModel.searchQuery`.
-3. `GoalCard` — monthly-goal widget (a card with ring on the right).
+3. `GoalCard` — `GoalsController.featuredGoal` (a random goal still in
+   progress, never a reached one) as title, `current/target` and a ring;
+   with none in progress it turns into a "set a goal" prompt. A tap opens
+   `GoalsPage`. On open the page calls `GoalsController.refresh()` — a goal
+   rolls over at midnight — then `shuffleFeaturedGoal()`, so each visit to
+   the library can show a different goal while refreshes in between leave
+   it alone.
 4. `CurrentlyReadingSection` — bound to
    `BookController.getSortFilterProxyForKind(BookController.InProgress)`.
    Horizontal list of `ReadingBookCard`. Tapping a card calls
@@ -539,6 +552,39 @@ raw number. Tokens that already existed are reused rather than restated —
 `Geometry.radius.xs` for the bar corners, `Geometry.size.borderWidth` for the
 grid stroke.
 
+### `GoalsPage.qml`
+
+Bottom-nav destination (level 1). Bound to `GoalsController` only
+([controllers.md](controllers.md#goalscontroller)); calls `refresh()` on open.
+Layout, top → bottom:
+
+1. Header — "Goals" + a round `IconButton` "+" that rotates to "×" while
+   `NewGoalForm` is open.
+2. `NewGoalForm` — the metric `ChoiceRow` (Books / Pages / Time / Custom,
+   with a title field for Custom), then the repeat, modelled on Google
+   Calendar's custom recurrence: Day / Week / Month / Year / Once. A
+   recurring choice shows "every N" with a `NumberStepper`, the start date
+   (today unless changed) and Ends — Never / On a date / After N times. Once
+   is a one-off span. Every date goes through `DateRangeSheet`; a single tap
+   and Apply picks one day. Under the amount, a one-line summary ("Every 2
+   weeks · from 14 Apr · 5 times") and a pace hint ("About 7 pages a day")
+   show what is about to be saved. "Create goal" stays disabled until the
+   input would pass `createGoal`'s own validation.
+3. `GoalsEmptyState` — only without an active goal and with the form closed:
+   three presets that create a goal in one tap, and "Create your own".
+4. "Current goals" — a `GoalProgressCard` per active row: 🎯 (✅ once done),
+   the title from `Format.goalTitle`, the period from `Format.goalPeriod`
+   ("April 2026", "13 Apr – 19 Apr", "2026"), a thick `ProgressBar` and
+   `current/target` (time goals through `Format.duration`), then a pace line
+   coloured by `Theme.positive` / `Theme.caution` — "Behind pace · 21 pages a
+   day" says what closes the gap, not only that there is one. Hand-counted
+   goals get −/+ `IconButton`s instead of the days-left caption. "⋮" opens an
+   `ActionMenu` with Delete, confirmed by a `ConfirmDialog`.
+5. "Past goals" — custom-span goals whose dates have passed, dimmed.
+
+Both sections are two `Repeater`s over the one `GoalListModel`, each hiding
+the other's rows; the model already orders active before archived.
+
 ### `ReadingStatisticsPage.qml`
 
 `BookStatisticsPage` one level up: the same charts over the whole library, for
@@ -736,6 +782,7 @@ than untyped `QtObject`).
 | [qml/pages/mainPage/MainPage.qml](../../qml/pages/mainPage/MainPage.qml) | Home page |
 | [qml/pages/categoryListPage/CategoryListPage.qml](../../qml/pages/categoryListPage/CategoryListPage.qml) | Per-category list |
 | [qml/pages/profilePage/ProfilePage.qml](../../qml/pages/profilePage/ProfilePage.qml) | Whole-library figures bound to `ProfileController`, plus the section list |
+| [qml/pages/goalsPage/GoalsPage.qml](../../qml/pages/goalsPage/GoalsPage.qml) | Goals list + new-goal form bound to `GoalsController` |
 | [qml/pages/readingStatisticsPage/ReadingStatisticsPage.qml](../../qml/pages/readingStatisticsPage/ReadingStatisticsPage.qml) | Whole-library statistics bound to `ReadingStatisticsController` |
 | [qml/pages/settingsPage/SettingsPage.qml](../../qml/pages/settingsPage/SettingsPage.qml) | Language picker bound to `SettingsController.languageModel` |
 | [qml/pages/bookDetailPage/BookDetailPage.qml](../../qml/pages/bookDetailPage/BookDetailPage.qml) | Book detail page |

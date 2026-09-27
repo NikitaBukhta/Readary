@@ -8,6 +8,7 @@
 #include "controllers/BookFilterController.hpp"
 #include "controllers/BookStatisticsController.hpp"
 #include "controllers/GlobalBookSearchController.hpp"
+#include "controllers/GoalsController.hpp"
 #include "controllers/NavigationController.hpp"
 #include "controllers/ProfileController.hpp"
 #include "controllers/ReadingStatisticsController.hpp"
@@ -19,6 +20,7 @@
 #include "models/settings/LanguageModel.hpp"
 #include "services/storage/BookFileStore.hpp"
 #include "services/storage/BookTable.hpp"
+#include "services/storage/GoalTable.hpp"
 
 #include <QCoreApplication>
 #include <QLoggingCategory>
@@ -67,6 +69,7 @@ void AppInitializer::initDatabase() {
 
   _bookTable = std::make_shared<services::BookTable>(_db);
   _bookFileStore = std::make_shared<services::BookFileStore>(AppEnvironment::bookFilesPath());
+  _goalTable = std::make_shared<services::GoalTable>(_db);
 
   qCInfo(lcInit) << "Database layer ready";
 }
@@ -125,6 +128,12 @@ void AppInitializer::initModels() {
   connect(_bookController, &controllers::BookController::readingJournalChanged, _readingStatisticsController,
           &controllers::ReadingStatisticsController::refresh);
 
+  // Goals init
+  _goalsController = new controllers::GoalsController{_goalTable, _bookTable, this};
+  connect(_bookListModel, &models::BookListModel::modelReset, _goalsController, &controllers::GoalsController::refresh);
+  connect(_bookController, &controllers::BookController::readingJournalChanged, _goalsController,
+          &controllers::GoalsController::refresh);
+
   // Settings init
   _settingsController = new controllers::SettingsController{this};
   _settingsController->languageModel()->applyCurrent();
@@ -146,6 +155,7 @@ void AppInitializer::registerQmlTypes() {
   controllers::BookStatisticsController::setInstance(_statisticsController);
   controllers::ProfileController::setInstance(_profileController);
   controllers::ReadingStatisticsController::setInstance(_readingStatisticsController);
+  controllers::GoalsController::setInstance(_goalsController);
 
   QObject::connect(
       _engine.get(), &QQmlApplicationEngine::objectCreationFailed, &_app, []() { QCoreApplication::exit(-1); },

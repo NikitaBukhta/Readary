@@ -10,6 +10,7 @@ class QQmlApplicationEngine;
 namespace readary::services {
 class BookTable;
 class BookFileStore;
+class GoalTable;
 } // namespace readary::services
 
 namespace readary::models {
@@ -20,6 +21,7 @@ namespace readary::controllers {
 class BookController;
 class BookFilterController;
 class BookStatisticsController;
+class GoalsController;
 class NavigationController;
 class ProfileController;
 class ReadingStatisticsController;
@@ -52,6 +54,7 @@ private:
   std::shared_ptr<DatabaseManager> _db;
   std::shared_ptr<services::BookTable> _bookTable;
   std::shared_ptr<services::BookFileStore> _bookFileStore;
+  std::shared_ptr<services::GoalTable> _goalTable;
 
   models::BookListModel *_bookListModel{nullptr};
   controllers::BookController *_bookController{nullptr};
@@ -62,6 +65,7 @@ private:
   controllers::BookStatisticsController *_statisticsController{nullptr};
   controllers::ProfileController *_profileController{nullptr};
   controllers::ReadingStatisticsController *_readingStatisticsController{nullptr};
+  controllers::GoalsController *_goalsController{nullptr};
 };
 
 } // namespace readary::core

@@ -1,11 +1,13 @@
 #include "controllers/BookController.hpp"
 #include "controllers/BookFilterController.hpp"
 #include "controllers/BookStatisticsController.hpp"
+#include "controllers/GoalsController.hpp"
 #include "controllers/NavigationController.hpp"
 #include "controllers/ProfileController.hpp"
 #include "controllers/ReadingStatisticsController.hpp"
 #include "controllers/SettingsController.hpp"
 #include "models/books/list/BookListModel.hpp"
+#include "services/storage/GoalTable.hpp"
 #include "support/TempLibrary.hpp"
 
 #include <QMetaMethod>
@@ -21,11 +23,13 @@ using Qt::StringLiterals::operator""_s;
 using readary::controllers::BookController;
 using readary::controllers::BookFilterController;
 using readary::controllers::BookStatisticsController;
+using readary::controllers::GoalsController;
 using readary::controllers::NavigationController;
 using readary::controllers::ProfileController;
 using readary::controllers::ReadingStatisticsController;
 using readary::controllers::SettingsController;
 using readary::models::BookListModel;
+using readary::services::GoalTable;
 using readary::tests::makeBook;
 using readary::tests::TempLibrary;
 
@@ -102,6 +106,8 @@ private slots:
   void profileController_staysOwnedByCpp();
   void readingStatisticsController_createReturnsTheRegisteredInstance();
   void readingStatisticsController_staysOwnedByCpp();
+  void goalsController_createReturnsTheRegisteredInstance();
+  void goalsController_staysOwnedByCpp();
 
   void controllers_exposeTheirModelsToQml();
   void bookController_exposesItsQmlInvokables();
@@ -221,6 +227,18 @@ void QmlSingletonWiringTest::readingStatisticsController_staysOwnedByCpp() {
   ReadingStatisticsController::setInstance(nullptr);
 }
 
+void QmlSingletonWiringTest::goalsController_createReturnsTheRegisteredInstance() {
+  GoalsController controller{std::make_shared<GoalTable>(_library.db()), _library.books(), nullptr};
+  verifyCreateReturnsTheRegisteredInstance(&controller);
+  GoalsController::setInstance(nullptr);
+}
+
+void QmlSingletonWiringTest::goalsController_staysOwnedByCpp() {
+  GoalsController controller{std::make_shared<GoalTable>(_library.db()), _library.books(), nullptr};
+  verifyCppKeepsOwnership(&controller);
+  GoalsController::setInstance(nullptr);
+}
+
 void QmlSingletonWiringTest::controllers_exposeTheirModelsToQml() {
   // QML never touches a model directly — it reads one off a controller
   // property. Renaming a property silently breaks every binding on it.
@@ -258,6 +276,18 @@ void QmlSingletonWiringTest::controllers_exposeTheirModelsToQml() {
   QVERIFY(findMethod(reading, "refresh").isValid());
   QVERIFY(hasQmlProperty(reading, "period"));
   QVERIFY(findMethod(reading, "setCustomRange").isValid());
+
+  const QMetaObject &goals = GoalsController::staticMetaObject;
+  QVERIFY(hasQmlProperty(goals, "goals"));
+  QVERIFY(hasQmlProperty(goals, "featuredGoal"));
+  QVERIFY(hasQmlProperty(goals, "hasFeaturedGoal"));
+  QVERIFY(findMethod(goals, "createGoal").isValid());
+  QVERIFY(findMethod(goals, "deleteGoal").isValid());
+  QVERIFY(findMethod(goals, "adjustProgress").isValid());
+  QVERIFY(findMethod(goals, "refresh").isValid());
+  QVERIFY(goals.indexOfEnumerator("Metric") >= 0);
+  QVERIFY(goals.indexOfEnumerator("Period") >= 0);
+  QVERIFY(goals.indexOfEnumerator("Pace") >= 0);
   QVERIFY(reading.indexOfEnumerator("Period") >= 0);
   QVERIFY(reading.indexOfEnumerator("Granularity") >= 0);
 

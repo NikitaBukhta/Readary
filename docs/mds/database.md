@@ -33,8 +33,11 @@ provided `QString *error`.
 
 `runScript` parses statements by walking lines: a line that starts with a
 non-whitespace character begins a statement; lines starting with whitespace
-are continuations; `--` comments are skipped; statements end at a line whose
-trimmed tail is `;`.
+are continuations; `--` comments are skipped; a statement runs at a
+**non-indented** line whose trimmed tail is `;`. An indented line ending in
+`;` does not end it — the next statement is appended and the pair fails with
+"unable to execute multiple statements", which is why every multi-line
+statement in `init.sql` closes on column 0.
 
 ## `SqlQueryBuilder`
 
@@ -170,6 +173,9 @@ book_characters    (id, book_id -> books, name, role)
 reading_sessions   (id, book_id -> books,
                     started_at, ended_at,
                     pages_from, pages_to)
+
+goals              (id, metric, period, repeat_every, target, title,
+                    starts_on, ends_on, progress, created_at)
 ```
 
 CHECK constraints enforce ranges on `status` (0..3),
@@ -218,6 +224,36 @@ overlap (re-reading same range), so:
 
 The big comment at the top of [`init.sql`](../../db/init.sql) lists the
 derived metrics formulas (julianday for duration, etc.).
+
+`goals` stores what the reader aims for, not how far they got: `metric`
+(0 books, 1 pages, 2 minutes, 3 custom) and `period` (4 day, 0 week, 1 month,
+2 year, 3 custom) are CHECK-bounded codes mirroring
+[`GoalMetric` / `GoalPeriod`](../../src/services/dto/ReadingGoalDTO.hpp). Day
+is 4, not 0, only because the first cut of the table had no Day and its rows
+are copied over verbatim. Progress for the first three metrics is measured
+from `books` and `reading_sessions` on read (see `GoalsController` in
+[controllers.md](controllers.md)); `progress` is used only by the custom
+metric, which the reader counts by hand.
+
+A recurring period repeats every `repeat_every` units, the first occurrence
+being the one that holds `starts_on`; `ends_on`, when set, is its last day
+("ends after N times" is stored as that date, so an end has one
+representation). The custom period is the one-off `starts_on`..`ends_on` span.
+Both dates are ISO text; `starts_on` is always set. Table CHECKs keep the end
+from preceding the start, a custom period from lacking its end and a custom
+metric from lacking its title. Accessed through
+[`GoalTable`](../../src/services/storage/GoalTable.hpp) (`getAllGoals`,
+`addGoal` — refuses a DTO that fails `isValid()`, `deleteGoal`,
+`setProgress`).
+
+**The move from `reading_goals`.** Goals first shipped as `reading_goals`,
+without recurrence and with `CHECK (period IN (0, 1, 2, 3))`, which SQLite
+cannot alter — hence a new table rather than an `ALTER`. `init.sql` copies the
+old rows over (`INSERT OR IGNORE`, anchoring a recurring row on the day it was
+created) and drops the old table. A stub `CREATE TABLE IF NOT EXISTS
+reading_goals` precedes the copy, so on a database that never had the table the
+three statements are a silent no-op rather than a warning every launch.
+Covered by `GoalTableTest::initScript_movesTheFirstGoalsTableOver`.
 
 ## `BookFileStore` (files on disk)
 
@@ -336,6 +372,8 @@ wiring and the `Q_INIT_RESOURCE` quirk in `main.cpp`.
 | [src/services/storage/BookTable.hpp](../../src/services/storage/BookTable.hpp) / [.cpp](../../src/services/storage/BookTable.cpp) | CRUD + genres/characters readers + reading-progress writers |
 | [src/services/dto/ReadingPhase.hpp](../../src/services/dto/ReadingPhase.hpp) | Q_GADGET enum-namespace shared by C++ cache and QML timer |
 | [src/services/caching/ReadingSessionCache.hpp](../../src/services/caching/ReadingSessionCache.hpp) / [.cpp](../../src/services/caching/ReadingSessionCache.cpp) | Per-book reading-timer state via QSettings (cross-launch) |
+| [src/services/storage/GoalTable.hpp](../../src/services/storage/GoalTable.hpp) / [.cpp](../../src/services/storage/GoalTable.cpp) | CRUD over `goals` |
+| [src/services/dto/ReadingGoalDTO.hpp](../../src/services/dto/ReadingGoalDTO.hpp) / [.cpp](../../src/services/dto/ReadingGoalDTO.cpp) | Goal row, `GoalMetric`/`GoalPeriod`, validation |
 | [db/init.sql](../../db/init.sql) | Schema |
 | [db/test_data.sql](../../db/test_data.sql) | Seed (debug only) |
 | [db/db_scripts.qrc](../../db/db_scripts.qrc) | Resource manifest |

@@ -9,10 +9,16 @@ Page {
     property alias appTitle: welcome.appTitle
     property alias userName: welcome.userName
 
-    property alias goalCurrent: goalCard.current
-    property alias goalTotal: goalCard.total
-
     readonly property int _sidePadding: Geometry.spacing.xxl
+    readonly property var _goal: GoalsController.featuredGoal
+    readonly property bool _hasGoal: GoalsController.hasFeaturedGoal
+
+    readonly property bool _allReached: !root._hasGoal && GoalsController.goals.activeCount > 0
+
+    Component.onCompleted: {
+        GoalsController.refresh();
+        GoalsController.shuffleFeaturedGoal();
+    }
 
     ColumnLayout {
         anchors.fill: parent
@@ -60,10 +66,11 @@ Page {
                     Layout.fillWidth: true
                     Layout.leftMargin: root._sidePadding
                     Layout.rightMargin: root._sidePadding
-                    label: qsTr("Monthly goal")
-                    unit: qsTr("books")
-                    current: 1
-                    total: 5
+                    empty: !root._hasGoal
+                    label: root._hasGoal ? Format.goalTitle(root._goal.metric, root._goal.period, root._goal.repeatEvery, root._goal.title) : qsTr("Reading goal")
+                    valueText: root._hasGoal ? qsTr("%1/%2").arg(Format.goalAmount(root._goal.metric, root._goal.current)).arg(Format.goalAmount(root._goal.metric, root._goal.target)) : (root._allReached ? qsTr("No goal in progress right now — set a new one") : qsTr("Set a goal to track your pace"))
+                    progress: root._hasGoal ? root._goal.ratio : 0
+                    onClicked: NavigationController.currentPage = NavigationController.GoalsPage
                 }
 
                 CurrentlyReadingSection {

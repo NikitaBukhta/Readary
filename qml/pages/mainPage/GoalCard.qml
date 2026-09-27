@@ -1,35 +1,22 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Effects
 import Library
 
-Rectangle {
+PressableSurface {
     id: root
 
-    property string label: qsTr("Monthly goal")
-    property int current: 0
-    property int total: 0
-    property string unit: qsTr("books")
+    property alias label: labelText.text
+    property alias valueText: valueLabel.text
+    property real progress: 0
+    property bool empty: false
 
-    readonly property real progress: total > 0 ? Math.min(1, current / total) : 0
-
-    implicitHeight: 90
-    radius: Geometry.radius.lg
-    color: Theme.surface
-    border.width: 0
-
-    layer.enabled: true
-    layer.effect: MultiEffect {
-        shadowEnabled: true
-        shadowColor: Theme.shadow
-        shadowHorizontalOffset: 0
-        shadowVerticalOffset: 4
-        shadowBlur: 0.6
-    }
+    implicitHeight: layout.implicitHeight + 2 * Geometry.spacing.lg
+    pressedColor: Theme.surface
+    opacity: root.pressed ? Styles.opacity.pressed : 1.0
 
     RowLayout {
+        id: layout
         anchors {
-            fill: parent
             left: parent.left
             right: parent.right
             leftMargin: Geometry.spacing.xl
@@ -40,46 +27,65 @@ Rectangle {
         spacing: Geometry.spacing.lg
 
         ColumnLayout {
+            id: texts
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
             spacing: Geometry.spacing.xs
 
             Text {
-                text: root.label.toUpperCase()
+                id: labelText
+                Layout.fillWidth: true
+                font.capitalization: Font.AllUppercase
                 color: Theme.textSecondary
                 font.pixelSize: Styles.fontSize.caption
                 font.weight: Styles.fontWeight.semibold
-                font.letterSpacing: 0.8
+                font.letterSpacing: Styles.captionLetterSpacing
+                elide: Text.ElideRight
             }
 
             Text {
-                text: qsTr("%1/%2 %3").arg(root.current).arg(root.total).arg(root.unit)
-                color: Theme.textPrimary
-                font.pixelSize: Styles.fontSize.titleMedium
+                id: valueLabel
+                Layout.fillWidth: true
+                color: root.empty ? Theme.primary : Theme.textPrimary
+                font.pixelSize: root.empty ? Styles.fontSize.bodyLarge : Styles.fontSize.titleMedium
                 font.weight: Styles.fontWeight.bold
+                wrapMode: Text.WordWrap
             }
         }
 
         Item {
+            id: ringBox
             Layout.preferredWidth: Geometry.size.goalRing
             Layout.preferredHeight: Geometry.size.goalRing
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 
+            IconGlyph {
+                id: emptyGlyph
+                anchors.centerIn: parent
+                visible: root.empty
+                glyph: "🎯"
+                size: Geometry.size.iconHuge
+            }
+
             Rectangle {
                 id: outerRing
                 anchors.fill: parent
+                visible: !root.empty
                 radius: width / 2
                 color: "transparent"
                 border.width: Geometry.size.goalRingStroke
                 border.color: Theme.primary
 
                 ProgressRing {
+                    id: ring
                     anchors.fill: parent
                     anchors.margins: Geometry.spacing.sm
                     strokeWidth: Geometry.size.goalRingStroke
                     progress: root.progress
                 }
+
                 Text {
+                    id: percentText
                     anchors.fill: parent
                     text: qsTr("%1%").arg(Math.round(root.progress * 100))
                     color: Theme.primary

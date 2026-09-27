@@ -724,6 +724,9 @@
     <name>ChartCaptions</name>
 </context>
 <context>
+    <name>ChoiceRow</name>
+</context>
+<context>
     <name>ConfirmDialog</name>
     <message>
         <location filename="../qml/components/overlays/ConfirmDialog.qml" line="66"/>
@@ -915,6 +918,7 @@
     </message>
     <message>
         <location filename="../qml/utils/Format.qml" line="18"/>
+        <location filename="../qml/utils/Format.qml" line="176"/>
         <source>%1m</source>
         <translation>%1 хв</translation>
     </message>
@@ -935,8 +939,171 @@
     </message>
     <message>
         <location filename="../qml/utils/Format.qml" line="54"/>
+        <location filename="../qml/utils/Format.qml" line="70"/>
         <source>%1 – %2</source>
         <translation>%1 – %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="69"/>
+        <source>%1–%2</source>
+        <translation>%1–%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="77"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="82"/>
+        <source>Pages a day</source>
+        <translation>Сторінок на день</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="84"/>
+        <source>Pages this week</source>
+        <translation>Сторінок за тиждень</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="86"/>
+        <source>Pages this month</source>
+        <translation>Сторінок за місяць</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="88"/>
+        <source>Pages this year</source>
+        <translation>Сторінок за рік</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="90"/>
+        <source>Pages to read</source>
+        <translation>Прочитати сторінок</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="95"/>
+        <source>Reading time a day</source>
+        <translation>Читання на день</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="97"/>
+        <source>Reading time this week</source>
+        <translation>Читання за тиждень</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="99"/>
+        <source>Reading time this month</source>
+        <translation>Читання за місяць</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="101"/>
+        <source>Reading time this year</source>
+        <translation>Читання за рік</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="103"/>
+        <location filename="../qml/utils/Format.qml" line="126"/>
+        <source>Reading time</source>
+        <translation>Час читання</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="108"/>
+        <source>Books a day</source>
+        <translation>Книжок на день</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="110"/>
+        <source>Books this week</source>
+        <translation>Книжок за тиждень</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="112"/>
+        <source>Books this month</source>
+        <translation>Книжок за місяць</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="114"/>
+        <source>Books this year</source>
+        <translation>Книжок за рік</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="116"/>
+        <source>Books to finish</source>
+        <translation>Дочитати книжок</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="124"/>
+        <source>Pages</source>
+        <translation>Сторінки</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="128"/>
+        <source>Books</source>
+        <translation>Книжки</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/Format.qml" line="135"/>
+        <source>every %n day(s)</source>
+        <translation>
+            <numerusform>кожен %n день</numerusform>
+            <numerusform>кожні %n дні</numerusform>
+            <numerusform>кожні %n днів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="135"/>
+        <source>every day</source>
+        <translation>щодня</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/Format.qml" line="137"/>
+        <source>every %n week(s)</source>
+        <translation>
+            <numerusform>кожен %n тиждень</numerusform>
+            <numerusform>кожні %n тижні</numerusform>
+            <numerusform>кожні %n тижнів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="137"/>
+        <source>every week</source>
+        <translation>щотижня</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/Format.qml" line="139"/>
+        <source>every %n month(s)</source>
+        <translation>
+            <numerusform>кожен %n місяць</numerusform>
+            <numerusform>кожні %n місяці</numerusform>
+            <numerusform>кожні %n місяців</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="139"/>
+        <source>every month</source>
+        <translation>щомісяця</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/Format.qml" line="141"/>
+        <source>every %n year(s)</source>
+        <translation>
+            <numerusform>кожен %n рік</numerusform>
+            <numerusform>кожні %n роки</numerusform>
+            <numerusform>кожні %n років</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="141"/>
+        <source>every year</source>
+        <translation>щороку</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="143"/>
+        <source>once</source>
+        <translation>одноразово</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/Format.qml" line="160"/>
+        <source>Today</source>
+        <translation>Сьогодні</translation>
     </message>
 </context>
 <context>
@@ -992,24 +1159,225 @@
 <context>
     <name>GoalCard</name>
     <message>
-        <location filename="../qml/pages/mainPage/GoalCard.qml" line="9"/>
-        <source>Monthly goal</source>
-        <translation>Ціль на місяць</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/mainPage/GoalCard.qml" line="12"/>
-        <source>books</source>
-        <translation>книг</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/mainPage/GoalCard.qml" line="56"/>
-        <source>%1/%2 %3</source>
-        <translation>%1/%2 %3</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/mainPage/GoalCard.qml" line="84"/>
+        <location filename="../qml/pages/mainPage/GoalCard.qml" line="90"/>
         <source>%1%</source>
         <translation>%1%</translation>
+    </message>
+</context>
+<context>
+    <name>GoalListModel</name>
+</context>
+<context>
+    <name>GoalListModelTest</name>
+</context>
+<context>
+    <name>GoalProgressCalculator</name>
+</context>
+<context>
+    <name>GoalProgressCalculatorTest</name>
+</context>
+<context>
+    <name>GoalProgressCard</name>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="35"/>
+        <source>%n page(s) a day</source>
+        <translation>
+            <numerusform>%n сторінка на день</numerusform>
+            <numerusform>%n сторінки на день</numerusform>
+            <numerusform>%n сторінок на день</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="37"/>
+        <source>%1 a day</source>
+        <translation>%1 на день</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="39"/>
+        <source>%n book(s) to go</source>
+        <translation>
+            <numerusform>залишилась %n книжка</numerusform>
+            <numerusform>залишилось %n книжки</numerusform>
+            <numerusform>залишилось %n книжок</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="41"/>
+        <source>%n to go</source>
+        <translation>
+            <numerusform>залишилось %n</numerusform>
+            <numerusform>залишилось %n</numerusform>
+            <numerusform>залишилось %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="48"/>
+        <source>Goal reached!</source>
+        <translation>Мету досягнуто!</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="50"/>
+        <source>Not reached</source>
+        <translation>Не досягнуто</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="52"/>
+        <source>Starts %1</source>
+        <translation>Почнеться %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="54"/>
+        <source>Behind pace · %1</source>
+        <translation>Відстаєте · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="56"/>
+        <source>Ahead of pace · %1</source>
+        <translation>З випередженням · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="58"/>
+        <source>On track · %1</source>
+        <translation>За планом · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="132"/>
+        <source>Delete goal</source>
+        <translation>Видалити мету</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="158"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="185"/>
+        <source>%n day(s) left</source>
+        <translation>
+            <numerusform>залишився %n день</numerusform>
+            <numerusform>залишилось %n дні</numerusform>
+            <numerusform>залишилось %n днів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalProgressCard.qml" line="185"/>
+        <source>Last day</source>
+        <translation>Останній день</translation>
+    </message>
+</context>
+<context>
+    <name>GoalProgressDTO</name>
+</context>
+<context>
+    <name>GoalProgressObject</name>
+</context>
+<context>
+    <name>GoalTable</name>
+</context>
+<context>
+    <name>GoalTableTest</name>
+</context>
+<context>
+    <name>GoalsController</name>
+</context>
+<context>
+    <name>GoalsControllerTest</name>
+</context>
+<context>
+    <name>GoalsEmptyState</name>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalsEmptyState.qml" line="17"/>
+        <source>%n book(s) a month</source>
+        <translation>
+            <numerusform>%n книжка на місяць</numerusform>
+            <numerusform>%n книжки на місяць</numerusform>
+            <numerusform>%n книжок на місяць</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalsEmptyState.qml" line="23"/>
+        <source>%n page(s) a day</source>
+        <translation>
+            <numerusform>%n сторінка на день</numerusform>
+            <numerusform>%n сторінки на день</numerusform>
+            <numerusform>%n сторінок на день</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalsEmptyState.qml" line="29"/>
+        <source>%n page(s) a week</source>
+        <translation>
+            <numerusform>%n сторінка на тиждень</numerusform>
+            <numerusform>%n сторінки на тиждень</numerusform>
+            <numerusform>%n сторінок на тиждень</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/GoalsEmptyState.qml" line="35"/>
+        <source>%n book(s) a year</source>
+        <translation>
+            <numerusform>%n книжка на рік</numerusform>
+            <numerusform>%n книжки на рік</numerusform>
+            <numerusform>%n книжок на рік</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsEmptyState.qml" line="54"/>
+        <source>No goals yet</source>
+        <translation>Цілей поки немає</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsEmptyState.qml" line="64"/>
+        <source>Set a target and Readary tracks it from your reading sessions and finished books. Start with one of these:</source>
+        <translation>Поставте мету — Readary стежитиме за нею за вашими сесіями читання та прочитаними книжками. Почніть з однієї з цих:</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsEmptyState.qml" line="97"/>
+        <source>Create your own</source>
+        <translation>Створити свою</translation>
+    </message>
+</context>
+<context>
+    <name>GoalsPage</name>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="29"/>
+        <source>Goal created</source>
+        <translation>Мету створено</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="31"/>
+        <source>Could not create the goal</source>
+        <translation>Не вдалося створити мету</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="93"/>
+        <source>Goals</source>
+        <translation>Цілі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="158"/>
+        <source>Current goals</source>
+        <translation>Поточні цілі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="173"/>
+        <source>Past goals</source>
+        <translation>Минулі цілі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="196"/>
+        <source>Delete this goal?</source>
+        <translation>Видалити цю мету?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="197"/>
+        <source>Its progress is not lost — books and reading sessions stay in your library.</source>
+        <translation>Прогрес не зникне — книжки та сесії читання залишаться в бібліотеці.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="198"/>
+        <source>Delete</source>
+        <translation>Видалити</translation>
     </message>
 </context>
 <context>
@@ -1081,22 +1449,32 @@
 <context>
     <name>MainPage</name>
     <message>
-        <location filename="../qml/pages/mainPage/MainPage.qml" line="52"/>
+        <location filename="../qml/pages/mainPage/MainPage.qml" line="58"/>
         <source>Search books...</source>
         <translation>Пошук книг...</translation>
     </message>
     <message>
-        <location filename="../qml/pages/mainPage/MainPage.qml" line="63"/>
-        <source>Monthly goal</source>
-        <translation>Ціль на місяць</translation>
+        <location filename="../qml/pages/mainPage/MainPage.qml" line="70"/>
+        <source>Reading goal</source>
+        <translation>Мета читання</translation>
     </message>
     <message>
-        <location filename="../qml/pages/mainPage/MainPage.qml" line="64"/>
-        <source>books</source>
-        <translation>книг</translation>
+        <location filename="../qml/pages/mainPage/MainPage.qml" line="71"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
     </message>
     <message>
-        <location filename="../qml/pages/mainPage/MainPage.qml" line="72"/>
+        <location filename="../qml/pages/mainPage/MainPage.qml" line="71"/>
+        <source>No goal in progress right now — set a new one</source>
+        <translation>Зараз немає цілей у процесі — поставте нову</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/mainPage/MainPage.qml" line="71"/>
+        <source>Set a goal to track your pace</source>
+        <translation>Поставте мету й стежте за темпом</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/mainPage/MainPage.qml" line="79"/>
         <source>Currently reading</source>
         <translation>Зараз читаю</translation>
     </message>
@@ -1109,6 +1487,217 @@
 </context>
 <context>
     <name>NavigationControllerTest</name>
+</context>
+<context>
+    <name>NewGoalForm</name>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="80"/>
+        <source>About %n page(s) a day</source>
+        <translation>
+            <numerusform>Приблизно %n сторінка на день</numerusform>
+            <numerusform>Приблизно %n сторінки на день</numerusform>
+            <numerusform>Приблизно %n сторінок на день</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="82"/>
+        <source>About %1 a day</source>
+        <translation>Приблизно %1 на день</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="85"/>
+        <source>About %n book(s) a day</source>
+        <translation>
+            <numerusform>Приблизно %n книжка на день</numerusform>
+            <numerusform>Приблизно %n книжки на день</numerusform>
+            <numerusform>Приблизно %n книжок на день</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="86"/>
+        <source>About one book every %n day(s)</source>
+        <translation>
+            <numerusform>Приблизно одна книжка за %n день</numerusform>
+            <numerusform>Приблизно одна книжка за %n дні</numerusform>
+            <numerusform>Приблизно одна книжка за %n днів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="95"/>
+        <source>from %1</source>
+        <translation>з %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="97"/>
+        <source>until %1</source>
+        <translation>до %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="99"/>
+        <source>%n time(s)</source>
+        <translation>
+            <numerusform>%n раз</numerusform>
+            <numerusform>%n рази</numerusform>
+            <numerusform>%n разів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="106"/>
+        <source>How many pages...</source>
+        <translation>Скільки сторінок...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="108"/>
+        <source>How many minutes...</source>
+        <translation>Скільки хвилин...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="110"/>
+        <source>How many books...</source>
+        <translation>Скільки книжок...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="112"/>
+        <source>Amount...</source>
+        <translation>Кількість...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="120"/>
+        <source>Start date</source>
+        <translation>Дата початку</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="125"/>
+        <source>End date</source>
+        <translation>Дата завершення</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="130"/>
+        <source>Goal dates</source>
+        <translation>Дати мети</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="186"/>
+        <source>New goal</source>
+        <translation>Нова мета</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="199"/>
+        <source>Books</source>
+        <translation>Книжки</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="203"/>
+        <source>Pages</source>
+        <translation>Сторінки</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="207"/>
+        <source>Time</source>
+        <translation>Час</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="211"/>
+        <source>Custom</source>
+        <translation>Своя</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="221"/>
+        <source>What are you counting? E.g. poems</source>
+        <translation>Що рахуємо? Наприклад, вірші</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="228"/>
+        <source>Repeat</source>
+        <translation>Повторювати</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="238"/>
+        <source>Day</source>
+        <translation>День</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="242"/>
+        <source>Week</source>
+        <translation>Тиждень</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="246"/>
+        <source>Month</source>
+        <translation>Місяць</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="250"/>
+        <source>Year</source>
+        <translation>Рік</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="254"/>
+        <source>Once</source>
+        <translation>Разово</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="296"/>
+        <source>Starts %1 · change</source>
+        <translation>Початок %1 · змінити</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="307"/>
+        <source>Ends</source>
+        <translation>Завершення</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="317"/>
+        <source>Never</source>
+        <translation>Ніколи</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="321"/>
+        <source>On a date</source>
+        <translation>У дату</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="325"/>
+        <source>After…</source>
+        <translation>Після…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="339"/>
+        <source>Until %1 · change</source>
+        <translation>До %1 · змінити</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="339"/>
+        <source>Pick the end date</source>
+        <translation>Обрати дату завершення</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="356"/>
+        <source>After %n time(s)</source>
+        <translation>
+            <numerusform>Після %n разу</numerusform>
+            <numerusform>Після %n разів</numerusform>
+            <numerusform>Після %n разів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="379"/>
+        <source>%1 · change</source>
+        <translation>%1 · змінити</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="379"/>
+        <source>Pick the dates</source>
+        <translation>Обрати дати</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/goalsPage/NewGoalForm.qml" line="416"/>
+        <source>Create goal</source>
+        <translation>Створити мету</translation>
+    </message>
+</context>
+<context>
+    <name>NumberStepper</name>
 </context>
 <context>
     <name>OpenLibrarySearchAPI</name>
@@ -1286,21 +1875,6 @@
             <numerusform>%n книг прочитано</numerusform>
         </translation>
     </message>
-    <message>
-        <location filename="../qml/pages/profilePage/ProfilePage.qml" line="128"/>
-        <source>Read</source>
-        <translation>Прочитано</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/profilePage/ProfilePage.qml" line="139"/>
-        <source>Reading</source>
-        <translation>Читання</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/profilePage/ProfilePage.qml" line="148"/>
-        <source>Pages</source>
-        <translation>Сторінок</translation>
-    </message>
 </context>
 <context>
     <name>ProgressBar</name>
@@ -1351,6 +1925,9 @@
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
+</context>
+<context>
+    <name>ReadingGoalDTO</name>
 </context>
 <context>
     <name>ReadingHistoryDelegate</name>
@@ -1772,6 +2349,9 @@
     <name>readary::controllers::GlobalBookSearchController</name>
 </context>
 <context>
+    <name>readary::controllers::GoalsController</name>
+</context>
+<context>
     <name>readary::controllers::NavigationController</name>
 </context>
 <context>
@@ -1817,6 +2397,9 @@
     <name>readary::models::GlobalBookSearchListModel</name>
 </context>
 <context>
+    <name>readary::models::GoalListModel</name>
+</context>
+<context>
     <name>readary::models::LanguageModel</name>
 </context>
 <context>
@@ -1845,6 +2428,12 @@
 </context>
 <context>
     <name>readary::services::EmojiResolver</name>
+</context>
+<context>
+    <name>readary::services::GoalProgressCalculator</name>
+</context>
+<context>
+    <name>readary::services::GoalTable</name>
 </context>
 <context>
     <name>readary::services::LibraryStatisticsCalculator</name>

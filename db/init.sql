@@ -78,6 +78,40 @@ CREATE TABLE IF NOT EXISTS reading_sessions (
   CHECK (ended_at IS NULL OR ended_at >= started_at)
 );
 
+-- Reading goals.
+--   metric: 0 = Books (finished), 1 = Pages (read per the journal), 2 = Minutes (timed reading),
+--           3 = Custom (user-named, progress counted by hand in `progress`)
+--   period: 4 = Day, 0 = Week, 1 = Month, 2 = Year — recurring every `repeat_every` of that unit.
+--           The first occurrence is the one holding starts_on; ends_on, when set, is the last day.
+--           3 = Custom — a one-off starts_on..ends_on span (both inclusive). Dates are ISO text.
+--   Day is 4 rather than 0 because the first cut of this table (below) had no Day.
+CREATE TABLE IF NOT EXISTS goals (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  metric       INTEGER NOT NULL CHECK (metric IN (0, 1, 2, 3)),
+  period       INTEGER NOT NULL CHECK (period IN (0, 1, 2, 3, 4)),
+  repeat_every INTEGER NOT NULL DEFAULT 1 CHECK (repeat_every BETWEEN 1 AND 999),
+  target       INTEGER NOT NULL CHECK (target > 0),
+  title        TEXT    DEFAULT NULL,
+  starts_on    TEXT    NOT NULL,
+  ends_on      TEXT    DEFAULT NULL,
+  progress     INTEGER NOT NULL DEFAULT 0 CHECK (progress >= 0),
+  created_at   TEXT    NOT NULL,
+  CHECK (ends_on IS NULL OR ends_on >= starts_on),
+  CHECK (period <> 3 OR ends_on IS NOT NULL),
+  CHECK (metric <> 3 OR (title IS NOT NULL AND length(trim(title)) > 0))
+);
+
+-- The first cut of goals lived in reading_goals, with no recurrence and a CHECK
+-- on `period` that SQLite cannot alter, so its rows move here once and the table
+-- goes. The stub CREATE makes the copy a harmless no-op where it never existed,
+-- which keeps the three statements silent on every launch. A recurring row had
+-- no starts_on; the day it was created anchors it.
+CREATE TABLE IF NOT EXISTS reading_goals (id INTEGER PRIMARY KEY, metric INTEGER, period INTEGER, target INTEGER, title TEXT, starts_on TEXT, ends_on TEXT, progress INTEGER, created_at TEXT);
+INSERT OR IGNORE INTO goals (id, metric, period, repeat_every, target, title, starts_on, ends_on, progress, created_at)
+  SELECT id, metric, period, 1, target, title, COALESCE(starts_on, substr(created_at, 1, 10)), ends_on, progress, created_at
+FROM reading_goals;
+DROP TABLE reading_goals;
+
 -- Repair for databases written while the foreign_keys pragma was still a no-op:
 -- deleting a book left its child rows behind, and a local key handed out again
 -- by BookTable::nextLocalKey() would inherit them. Enforcement is not

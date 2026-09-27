@@ -17,6 +17,9 @@ with `QQmlEngine::CppOwnership`.
   whole adds up to, for the profile page.
 - `ReadingStatisticsController` — the statistics page's charts summed over
   the whole library for a chosen period, for the reading-statistics page.
+- `GoalsController` — the reader's goals (books/pages/time/hand-counted,
+  repeating every N days/weeks/months/years or over one date span) and how far
+  each one has got.
 - `BookFilterController` — the filter criteria shared by the library lists and
   the online search; see [filtering.md](filtering.md).
 - `GlobalBookSearchController` — the online catalog search; see
@@ -506,6 +509,98 @@ book that was read with the timer.
 | [src/services/dto/ReadingStatisticsDTO.hpp](../../src/services/dto/ReadingStatisticsDTO.hpp) | The plain, moc-free result structs |
 | [src/qmltypes/ReadingStatisticsObject.hpp](../../src/qmltypes/ReadingStatisticsObject.hpp) | Q_GADGET wrapper at the QML boundary |
 
+## `GoalsController`
+
+Backs [`GoalsPage`](../../qml/pages/goalsPage/GoalsPage.qml) and the goal card
+on [`MainPage`](../../qml/pages/mainPage/MainPage.qml). A goal is a stored row
+in `goals` (see [database.md](database.md)); its **progress is never
+stored** except for the hand-counted kind — it is measured from `books` and
+`reading_sessions` on every `refresh()`, so a session saved or a book finished
+anywhere moves every goal with no extra bookkeeping.
+
+`AppInitializer` wires `refresh()` like the statistics controllers: to
+`BookListModel::modelReset` and `BookController::readingJournalChanged`. Both
+pages also call it on open — a week or month goal rolls over at midnight, and
+nothing else would notice. "Today" comes from a `Clock`, as on
+`ReadingStatisticsController`, so tests pin the date.
+
+### QML-visible API
+
+| Member | Kind | Purpose |
+|--------|------|---------|
+| `goals` | property (RO, `GoalListModel*`) | every goal with its progress — active ones first, nearest deadline on top, then the archived ones. Carries `activeCount` / `archivedCount` |
+| `featuredGoal` | property (RO, `readary::qmltypes::GoalProgressObject` Q_GADGET) | a goal **in progress** (`Behind` / `OnTrack` / `Ahead`) drawn at random — what the main page's card shows (below) |
+| `hasFeaturedGoal` | property (RO, `bool`) | whether any goal is in progress; the card turns into a "set a goal" prompt without one |
+| `createGoal(metric, period, repeatEvery, target, title, start, end, occurrences)` | `Q_INVOKABLE` → `bool` | stores a goal. `title` only counts for `Custom` metric (and is required there). A **recurring** period repeats every `repeatEvery` units from `start` (ISO; empty = today); it ends on `end` when given, or after `occurrences` when that is above 0 — turned into the last occurrence's final day, so only an end date is stored. A `Custom` period is the one-off `start`..`end` span, either order. `false` and nothing stored on unknown enums, `target <= 0`, `repeatEvery` outside 1..999, a blank title, an end before the start or an unparsable span |
+| `deleteGoal(id)` | `Q_INVOKABLE` → `bool` | drops the row; the reading it measured stays |
+| `adjustProgress(id, delta)` | `Q_INVOKABLE` → `bool` | steps a **hand-counted** goal, clamped at 0. `false` for a measured goal — its count is not the reader's to edit |
+| `refresh()` | `Q_INVOKABLE` | re-measures every goal. Keeps the featured goal while it is still in progress; `featuredGoalChanged` stays quiet when it did not change |
+| `shuffleFeaturedGoal()` | `Q_INVOKABLE` | draws the featured goal again; the main page calls it on open |
+| `Metric` | `Q_ENUM` | `Books`, `Pages`, `Minutes`, `Custom` |
+| `Period` | `Q_ENUM` | `Day`, `Week`, `Month`, `Year` (recurring), `Custom` (one-off span) |
+| `Pace` | `Q_ENUM` | `Upcoming`, `Behind`, `OnTrack`, `Ahead`, `Done`, `Missed` |
+
+All three enums mirror plain `std::uint8_t` enums in
+[`ReadingGoalDTO.hpp`](../../src/services/dto/ReadingGoalDTO.hpp) /
+[`GoalProgressDTO.hpp`](../../src/services/dto/GoalProgressDTO.hpp) value for
+value; `static_assert`s against the `Count` sentinels fail the build when one
+side grows. They sit on the singleton for the reason `Granularity` does.
+
+`GoalListModel` roles: `goalId`, `metric`, `period`, `repeatEvery`, `title`,
+`target`, `current`, `expected`, `ratio` (0..1, capped), `pace`, `daysLeft`,
+`perDayNeeded`, `periodStart` / `periodEnd` (the current occurrence, ISO
+text), `archived`, `manual`.
+
+`setGoals()` does **not** reset the model. It syncs against the rows it holds,
+matched on the goal id — removes, inserts, moves, and a `dataChanged` for a row
+whose figures moved. A reset rebuilds every delegate, so one +1 on a
+hand-counted card used to redraw the whole page; now it touches that one row
+and the card's `ProgressBar` animates to the new width.
+
+**Featured goal.** Only a goal in progress qualifies — a reached one has
+nothing left to nudge towards, and an upcoming one has not begun. The pick is
+random (`QRandomGenerator`, injected as a `Picker` so tests choose) and sticky:
+`refresh()` keeps it while it still qualifies, so a saved session or a +1 never
+swaps the card under the reader. It is drawn again when it drops out, and on
+`shuffleFeaturedGoal()`.
+
+### How progress is measured
+
+[`GoalProgressCalculator`](../../src/services/statistics/GoalProgressCalculator.hpp)
+turns the goal into its **current occurrence** and reads the figure off
+`ReadingStatisticsCalculator::compute` for it. A recurring goal's occurrences
+are blocks of `repeatEvery` units laid end to end from the one holding
+`startsOn` — weeks from its Monday, months and years from their first day, days
+from the day itself — so "every 2 weeks" set on a Wednesday still runs Monday
+to Sunday. Today picks the block; before `startsOn` it is the first one
+(`Upcoming`), after an end date the last one, clipped to that date. `Custom` is
+the stored span. Going through the statistics calculator is deliberate: "books
+finished this month" on the goal and on the statistics page are then the same
+number by construction, including the rule that a book is dated by the start
+of its last session (see [When a book counts as finished](#when-a-book-counts-as-finished)).
+`Minutes` is `totalSeconds / 60`; `Custom` is the stored `progress`.
+
+The pace compares against the days **already behind** today, not including
+it: `expected = target × daysBehind / totalDays`. Counting today would call a
+reader behind on the morning of day one. `perDayNeeded` spreads what is left
+over the days left, today included. A goal whose last day has passed — the
+end of a custom span, or a recurring goal's end date — is `Missed` or `Done`
+and **archived**: it sinks to a "past goals" section. A recurring goal with no
+end never archives.
+
+### File map
+
+| File | Purpose |
+|------|---------|
+| [src/controllers/GoalsController.hpp](../../src/controllers/GoalsController.hpp) | Properties, enums, invokables, singleton wiring |
+| [src/controllers/GoalsController.cpp](../../src/controllers/GoalsController.cpp) | Validation, refresh, featured goal |
+| [src/models/goals/GoalListModel.hpp](../../src/models/goals/GoalListModel.hpp) | Ordered goal rows + counts |
+| [src/services/statistics/GoalProgressCalculator.hpp](../../src/services/statistics/GoalProgressCalculator.hpp) | Period → range, measurement, pace |
+| [src/services/storage/GoalTable.hpp](../../src/services/storage/GoalTable.hpp) | CRUD over `goals` |
+| [src/services/dto/ReadingGoalDTO.hpp](../../src/services/dto/ReadingGoalDTO.hpp) | Stored goal + its enums |
+| [src/services/dto/GoalProgressDTO.hpp](../../src/services/dto/GoalProgressDTO.hpp) | Measured progress + `GoalPace` |
+| [src/qmltypes/GoalProgressObject.hpp](../../src/qmltypes/GoalProgressObject.hpp) | Q_GADGET wrapper at the QML boundary |
+
 ## `NavigationController`
 
 Tiny stack-based router. Holds a `QStack<Page>`; pushing a page that
@@ -528,7 +623,7 @@ back to the root.
 MainPage         = 1   level 1   qrc:/qt/qml/pages/mainPage/MainPage.qml
 CategoryListPage = 2   level 2   qrc:/qt/qml/pages/categoryListPage/CategoryListPage.qml
 SearchPage       = 3   level 1   qrc:/qt/qml/pages/searchPage/SearchPage.qml
-GoalsPage        = 4   level 1   (placeholder — falls back to MainPage)
+GoalsPage        = 4   level 1   qrc:/qt/qml/pages/goalsPage/GoalsPage.qml
 ChallengesPage   = 5   level 1   (placeholder — falls back to MainPage)
 ProfilePage      = 6   level 1   qrc:/qt/qml/pages/profilePage/ProfilePage.qml
 SettingsPage     = 7   level 2   qrc:/qt/qml/pages/settingsPage/SettingsPage.qml
@@ -538,9 +633,9 @@ BookStatisticsPage = 10  level 4   qrc:/qt/qml/pages/bookStatisticsPage/BookStat
 ReadingStatisticsPage = 11  level 2   qrc:/qt/qml/pages/readingStatisticsPage/ReadingStatisticsPage.qml
 ```
 
-The two remaining placeholder pages (Goals/Challenges) are exposed so
-`BottomNavBar` can drive `currentPage` to them, but their `pageInfo()` entry
-maps to `MainPage`'s URL — they'll get real implementations later.
+The remaining placeholder page (`ChallengesPage`) is exposed so
+`BottomNavBar` can drive `currentPage` to it, but its `pageInfo()` entry maps
+to `MainPage`'s URL — it will get a real implementation later.
 `SettingsPage` is level 2 under `ProfilePage`: it is reached from the profile
 page's section list, so its back arrow has to land there rather than unwind to
 the library. It is not a bottom-nav destination of its own.

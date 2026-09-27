@@ -19,7 +19,8 @@ class NavigationControllerTest : public QObject {
 private slots:
   void newController_startsOnTheMainPage();
   void currentPagePath_namesTheQmlFile();
-  void goalsAndChallenges_shareTheMainPage();
+  void goalsPage_hasItsOwnPage();
+  void challenges_landOnTheMainPage();
 
   void setCurrentPage_toADeeperPage_pushesIt();
   void setCurrentPage_toTheSamePage_isANoOp();
@@ -75,12 +76,20 @@ void NavigationControllerTest::currentPagePath_namesTheQmlFile() {
            QUrl{u"qrc:/qt/qml/Library/pages/readingStatisticsPage/ReadingStatisticsPage.qml"_s});
 }
 
-void NavigationControllerTest::goalsAndChallenges_shareTheMainPage() {
-  // Neither page exists yet; both land back on the main page.
+void NavigationControllerTest::goalsPage_hasItsOwnPage() {
   NavigationController controller{nullptr};
   controller.setCurrentPage(Page::GoalsPage);
 
   QCOMPARE(controller.currentPage(), Page::GoalsPage);
+  QCOMPARE(controller.currentPagePath(), QUrl{u"qrc:/qt/qml/Library/pages/goalsPage/GoalsPage.qml"_s});
+}
+
+void NavigationControllerTest::challenges_landOnTheMainPage() {
+  // The page does not exist yet.
+  NavigationController controller{nullptr};
+  controller.setCurrentPage(Page::ChallengesPage);
+
+  QCOMPARE(controller.currentPage(), Page::ChallengesPage);
   QCOMPARE(controller.currentPagePath(), QUrl{u"qrc:/qt/qml/Library/pages/mainPage/MainPage.qml"_s});
 }
 

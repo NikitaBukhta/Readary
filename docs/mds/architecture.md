@@ -115,9 +115,11 @@ src/
     db/        DatabaseManager, SqlQueryBuilder
   services/
     dto/       BookDTO, CharacterDTO, ReadingSessionDTO, BookStatisticsDTO, LibraryStatisticsDTO,
-               ReadingStatisticsDTO, JournalFiguresDTO, StatisticsRange
+               ReadingStatisticsDTO, JournalFiguresDTO, StatisticsRange,
+               ReadingGoalDTO, GoalProgressDTO
                + the BookStatus / ReadingPhase enums
-    storage/   BookTable (CRUD over BookDTO), BookFileStore (per-book files on disk)
+    storage/   BookTable (CRUD over BookDTO), GoalTable (CRUD over reading goals),
+               BookFileStore (per-book files on disk)
     caching/   SearchCache, ReadingProgressCache, ReadingSessionCache
     pdf/       PdfMetadataReader, PdfDocumentInfo, PdfSource (Qt PDF)
     filtering/ BookFilterCriteria (the multi-criteria value object)
@@ -125,9 +127,10 @@ src/
     statistics/ BookStatisticsCalculator (reading journal → per-book figures),
                 LibraryStatisticsCalculator (shelf + journal → whole-library figures),
                 ReadingStatisticsCalculator (shelf + journal → whole-library charts for a period),
-                StatisticsPeriods (period → StatisticsRange)
+                StatisticsPeriods (period → StatisticsRange),
+                GoalProgressCalculator (goal + shelf + journal → progress and pace)
   qmltypes/    BookDTOObject, BookStatisticsObject, LibraryStatisticsObject,
-               ReadingStatisticsObject (Q_GADGET
+               ReadingStatisticsObject, GoalProgressObject (Q_GADGET
                wrappers over the DTOs, exposed by the matching controller to QML)
   models/
     books/
@@ -135,10 +138,11 @@ src/
       proxy/   BookSortFilterProxyModel, BookSearchProxyModel, BookCriteriaFilterProxyModel
       filters/ BookFilterStrategy + 4 concrete strategies
       details/ BookCharactersModel, ReadingHistoryModel
+    goals/     GoalListModel
     settings/  LanguageModel, FontModel
   controllers/ BookController, BookFilterController, BookStatisticsController,
-               GlobalBookSearchController, NavigationController, ProfileController,
-               ReadingStatisticsController, SettingsController
+               GlobalBookSearchController, GoalsController, NavigationController,
+               ProfileController, ReadingStatisticsController, SettingsController
   api/
     bookSearch/ IBookSearchAPI + OpenLibrary / Google Books clients + composite
     translate/  ITranslator + GoogleTranslator, LanguageDetector, LanguageConverter
@@ -152,6 +156,7 @@ qml/
     bookDetailPage/   BookDetailPage + header / progress / ratings / reading-history / characters cards
     addBookPage/      AddBookPage + cover, pdf and genre pickers for a hand-added book
     searchPage/       SearchPage (online catalog search + import)
+    goalsPage/        GoalsPage + new-goal form, goal cards, empty state with presets
     settingsPage/     SettingsPage
   components/  Reusable UI, grouped by role — see [qml.md](qml.md):
     base/ buttons/ input/ display/ feedback/ lists/ navigation/ overlays/
@@ -160,7 +165,7 @@ qml/
 db/
   db_scripts.qrc  Resource manifest for SQL scripts
   init.sql        Schema (books + side tables: genres, book_genres,
-                  book_characters, reading_sessions)
+                  book_characters, reading_sessions, goals)
   test_data.sql   Seed data (debug only)
 docs/
   mds/            These developer docs

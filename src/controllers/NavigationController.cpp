@@ -56,6 +56,7 @@ NavigationController::PageInfo NavigationController::pageInfo(Page page) {
   case Page::ReadingStatisticsPage:
     return {.url = QUrl{u"qrc:/qt/qml/Library/pages/readingStatisticsPage/ReadingStatisticsPage.qml"_s}, .level = 2};
   case Page::GoalsPage:
+    return {.url = QUrl{u"qrc:/qt/qml/Library/pages/goalsPage/GoalsPage.qml"_s}, .level = 1};
   case Page::ChallengesPage:
     return {.url = QUrl{u"qrc:/qt/qml/Library/pages/mainPage/MainPage.qml"_s}, .level = 1};
   }

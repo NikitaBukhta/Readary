@@ -76,5 +76,8 @@ QtObject {
     readonly property color starColor: "#F59E0B"
     readonly property color starColorEmpty: "#5AF59E0B" // 35% alpha
 
+    readonly property color positive: "#16A34A"
+    readonly property color caution: "#D97706"
+
     readonly property string fontFamily: SettingsController.fontModel.currentFamily
 }
