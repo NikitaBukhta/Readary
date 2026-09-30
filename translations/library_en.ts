@@ -693,6 +693,886 @@
     <name>CategoryRow</name>
 </context>
 <context>
+    <name>ChallengeCard</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="40"/>
+        <source>Secret challenge</source>
+        <translation>Secret challenge</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="46"/>
+        <source>Keep reading to reveal it</source>
+        <translation>Keep reading to reveal it</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="54"/>
+        <source>Completed %1</source>
+        <translation>Completed %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="54"/>
+        <source>Completed</source>
+        <translation>Completed</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="56"/>
+        <source>Time is up</source>
+        <translation>Time is up</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="58"/>
+        <source>Last day</source>
+        <translation>Last day</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="60"/>
+        <source>%n day(s) left</source>
+        <translation>
+            <numerusform>%n day left</numerusform>
+            <numerusform>%n days left</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="165"/>
+        <source>NEW</source>
+        <translation>NEW</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="223"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengeCatalog</name>
+</context>
+<context>
+    <name>ChallengeCatalogTest</name>
+</context>
+<context>
+    <name>ChallengeDTO</name>
+</context>
+<context>
+    <name>ChallengeDetailSheet</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="49"/>
+        <source>Secret challenge</source>
+        <translation>Secret challenge</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="56"/>
+        <source>This one stays a surprise until you earn it. Keep reading — you will know it when it happens.</source>
+        <translation>This one stays a surprise until you earn it. Keep reading — you will know it when it happens.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="65"/>
+        <source>Counting since %1</source>
+        <translation>Counting since %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="67"/>
+        <source>no deadline</source>
+        <translation>no deadline</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="69"/>
+        <source>ended %1</source>
+        <translation>ended %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="70"/>
+        <source>until %1</source>
+        <translation>until %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="178"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="236"/>
+        <source>Tiers</source>
+        <translation>Tiers</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="236"/>
+        <source>Reward</source>
+        <translation>Reward</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="300"/>
+        <source>Reached %1</source>
+        <translation>Reached %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="300"/>
+        <source>Reached</source>
+        <translation>Reached</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="300"/>
+        <source>Next up · %1 to go</source>
+        <translation>Next up · %1 to go</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="309"/>
+        <source>+%1 XP</source>
+        <translation>+%1 XP</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="338"/>
+        <source>Unpin</source>
+        <translation>Unpin</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="338"/>
+        <source>Pin to top</source>
+        <translation>Pin to top</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="345"/>
+        <source>Close</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="354"/>
+        <source>Delete challenge</source>
+        <translation>Delete challenge</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengeEvaluator</name>
+</context>
+<context>
+    <name>ChallengeEvaluatorTest</name>
+</context>
+<context>
+    <name>ChallengeFilterProxyModel</name>
+</context>
+<context>
+    <name>ChallengeLevelCard</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="58"/>
+        <source>LEVEL</source>
+        <translation>LEVEL</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="86"/>
+        <source>%1 XP · %2 to level %3</source>
+        <translation>%1 XP · %2 to level %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="119"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="120"/>
+        <source>Tiers</source>
+        <translation>Tiers</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="129"/>
+        <source>Completed</source>
+        <translation>Completed</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="139"/>
+        <source>Day streak</source>
+        <translation>Day streak</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengeListModel</name>
+</context>
+<context>
+    <name>ChallengeListModelTest</name>
+</context>
+<context>
+    <name>ChallengeProgressDTO</name>
+</context>
+<context>
+    <name>ChallengeProgressObject</name>
+</context>
+<context>
+    <name>ChallengeTable</name>
+</context>
+<context>
+    <name>ChallengeTableTest</name>
+</context>
+<context>
+    <name>ChallengeText</name>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="14"/>
+        <location filename="../qml/utils/ChallengeText.qml" line="240"/>
+        <source>Bookworm</source>
+        <translation>Bookworm</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="16"/>
+        <source>Page by page</source>
+        <translation>Page by page</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="18"/>
+        <source>Time well spent</source>
+        <translation>Time well spent</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="20"/>
+        <source>Collector</source>
+        <translation>Collector</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="22"/>
+        <source>Dreamer</source>
+        <translation>Dreamer</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="24"/>
+        <source>On fire</source>
+        <translation>On fire</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="26"/>
+        <source>Early bird</source>
+        <translation>Early bird</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="28"/>
+        <source>Night owl</source>
+        <translation>Night owl</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="30"/>
+        <source>Weekend reader</source>
+        <translation>Weekend reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="32"/>
+        <source>Every day of the week</source>
+        <translation>Every day of the week</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="34"/>
+        <source>All year round</source>
+        <translation>All year round</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="36"/>
+        <source>Genre tourist</source>
+        <translation>Genre tourist</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="38"/>
+        <source>Author explorer</source>
+        <translation>Author explorer</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="40"/>
+        <source>Loyal fan</source>
+        <translation>Loyal fan</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="42"/>
+        <source>Polyglot</source>
+        <translation>Polyglot</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="44"/>
+        <source>Time traveller</source>
+        <translation>Time traveller</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="46"/>
+        <source>Fresh ink</source>
+        <translation>Fresh ink</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="48"/>
+        <source>Sprint</source>
+        <translation>Sprint</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="50"/>
+        <source>Book marathon</source>
+        <translation>Book marathon</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="52"/>
+        <source>Year of books</source>
+        <translation>Year of books</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="54"/>
+        <source>Heavyweight</source>
+        <translation>Heavyweight</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="56"/>
+        <source>The brick</source>
+        <translation>The brick</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="58"/>
+        <source>Short and sweet</source>
+        <translation>Short and sweet</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="60"/>
+        <source>Deep dive</source>
+        <translation>Deep dive</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="62"/>
+        <source>Zen reader</source>
+        <translation>Zen reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="64"/>
+        <source>Big day</source>
+        <translation>Big day</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="66"/>
+        <source>In one sitting</source>
+        <translation>In one sitting</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="68"/>
+        <source>Critic</source>
+        <translation>Critic</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="70"/>
+        <source>Perfect ten</source>
+        <translation>Perfect ten</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="72"/>
+        <source>Welcome back</source>
+        <translation>Welcome back</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="74"/>
+        <source>New Year's reader</source>
+        <translation>New Year's reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="76"/>
+        <source>Past midnight</source>
+        <translation>Past midnight</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="85"/>
+        <source>a week</source>
+        <translation>a week</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="87"/>
+        <source>3 months</source>
+        <translation>3 months</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="89"/>
+        <source>a year</source>
+        <translation>a year</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="91"/>
+        <source>%n day(s)</source>
+        <translation>
+            <numerusform>%n day</numerusform>
+            <numerusform>%n days</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="98"/>
+        <source>Finish %n book(s)</source>
+        <translation>
+            <numerusform>Finish %n book</numerusform>
+            <numerusform>Finish %n books</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="100"/>
+        <source>Read %n page(s)</source>
+        <translation>
+            <numerusform>Read %n page</numerusform>
+            <numerusform>Read %n pages</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="102"/>
+        <source>Read for %1 in total</source>
+        <translation>Read for %1 in total</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="104"/>
+        <source>Read books of %n different genre(s)</source>
+        <translation>
+            <numerusform>Read books of %n different genre</numerusform>
+            <numerusform>Read books of %n different genres</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="106"/>
+        <source>Read books by %n different author(s)</source>
+        <translation>
+            <numerusform>Read books by %n different author</numerusform>
+            <numerusform>Read books by %n different authors</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="108"/>
+        <source>Read %n day(s) in a row</source>
+        <translation>
+            <numerusform>Read %n day in a row</numerusform>
+            <numerusform>Read %n days in a row</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="110"/>
+        <source>Count it yourself: %n step(s)</source>
+        <translation>
+            <numerusform>Count it yourself: %n step</numerusform>
+            <numerusform>Count it yourself: %n steps</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="112"/>
+        <source>Finish %n book(s) in «%1»</source>
+        <translation>
+            <numerusform>Finish %n book in «%1»</numerusform>
+            <numerusform>Finish %n books in «%1»</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="114"/>
+        <source>Finish %n book(s) by %1</source>
+        <translation>
+            <numerusform>Finish %n book by %1</numerusform>
+            <numerusform>Finish %n books by %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="116"/>
+        <source>Finish %n book(s) by one author</source>
+        <translation>
+            <numerusform>Finish %n book by one author</numerusform>
+            <numerusform>Finish %n books by one author</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="118"/>
+        <source>Finish books in %n language(s)</source>
+        <translation>
+            <numerusform>Finish books in %n language</numerusform>
+            <numerusform>Finish books in %n languages</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="120"/>
+        <source>Read in the morning %n day(s) in a row</source>
+        <translation>
+            <numerusform>Read in the morning %n day in a row</numerusform>
+            <numerusform>Read in the morning %n days in a row</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="122"/>
+        <source>Read late at night %n time(s)</source>
+        <translation>
+            <numerusform>Read late at night %n time</numerusform>
+            <numerusform>Read late at night %n times</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="124"/>
+        <source>Read on %n weekend day(s)</source>
+        <translation>
+            <numerusform>Read on %n weekend day</numerusform>
+            <numerusform>Read on %n weekend days</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="126"/>
+        <source>Read on each of the 7 days of the week</source>
+        <translation>Read on each of the 7 days of the week</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="128"/>
+        <source>Read in each of the 12 months</source>
+        <translation>Read in each of the 12 months</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="130"/>
+        <source>Finish %n book(s) within %1</source>
+        <translation>
+            <numerusform>Finish %n book within %1</numerusform>
+            <numerusform>Finish %n books within %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="132"/>
+        <source>Finish %n book(s) of %1+ pages</source>
+        <translation>
+            <numerusform>Finish %n book of %1+ pages</numerusform>
+            <numerusform>Finish %n books of %1+ pages</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="134"/>
+        <source>Finish %n book(s) under %1 pages</source>
+        <translation>
+            <numerusform>Finish %n book under %1 pages</numerusform>
+            <numerusform>Finish %n books under %1 pages</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="136"/>
+        <source>Read %n page(s) in one session</source>
+        <translation>
+            <numerusform>Read %n page in one session</numerusform>
+            <numerusform>Read %n pages in one session</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="138"/>
+        <source>Read for %1 in one session</source>
+        <translation>Read for %1 in one session</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="140"/>
+        <source>Read %n page(s) in a single day</source>
+        <translation>
+            <numerusform>Read %n page in a single day</numerusform>
+            <numerusform>Read %n pages in a single day</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="142"/>
+        <source>Finish %n book(s) published before %1</source>
+        <translation>
+            <numerusform>Finish %n book published before %1</numerusform>
+            <numerusform>Finish %n books published before %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="144"/>
+        <source>Finish %n book(s) published this year or last</source>
+        <translation>
+            <numerusform>Finish %n book published this year or last</numerusform>
+            <numerusform>Finish %n books published this year or last</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="147"/>
+        <source>Give a book a perfect 10</source>
+        <translation>Give a book a perfect 10</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="148"/>
+        <source>Rate %n book(s)</source>
+        <translation>
+            <numerusform>Rate %n book</numerusform>
+            <numerusform>Rate %n books</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="150"/>
+        <source>Add %n book(s) to your library</source>
+        <translation>
+            <numerusform>Add %n book to your library</numerusform>
+            <numerusform>Add %n books to your library</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="152"/>
+        <source>Put %n book(s) on your wish list</source>
+        <translation>
+            <numerusform>Put %n book on your wish list</numerusform>
+            <numerusform>Put %n books on your wish list</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="154"/>
+        <source>Come back to reading after a break of %n day(s)</source>
+        <translation>
+            <numerusform>Come back to reading after a break of %n day</numerusform>
+            <numerusform>Come back to reading after a break of %n days</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="156"/>
+        <source>Start and finish %n book(s) on the same day</source>
+        <translation>
+            <numerusform>Start and finish %n book on the same day</numerusform>
+            <numerusform>Start and finish %n books on the same day</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="158"/>
+        <source>Read on New Year's Day</source>
+        <translation>Read on New Year's Day</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="160"/>
+        <source>Keep reading past midnight</source>
+        <translation>Keep reading past midnight</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="175"/>
+        <source>A book counts once you mark it finished. Its date is the last reading session you logged for it.</source>
+        <translation>A book counts once you mark it finished. Its date is the last reading session you logged for it.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="180"/>
+        <source>Only finished books count, each genre, author or language once.</source>
+        <translation>Only finished books count, each genre, author or language once.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="182"/>
+        <source>Your busiest stretch counts — any run of days, not a calendar month or year.</source>
+        <translation>Your busiest stretch counts — any run of days, not a calendar month or year.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="185"/>
+        <source>A day counts when you log at least one reading session on it. Your longest run counts, even if it is over.</source>
+        <translation>A day counts when you log at least one reading session on it. Your longest run counts, even if it is over.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="187"/>
+        <source>Night is from 22:00 to 04:00, by the time a session starts.</source>
+        <translation>Night is from 22:00 to 04:00, by the time a session starts.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="189"/>
+        <source>Counts a reading session that ends on a later day than it began.</source>
+        <translation>Counts a reading session that ends on a later day than it began.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="195"/>
+        <source>Measured from the reading sessions you log with the timer or by hand.</source>
+        <translation>Measured from the reading sessions you log with the timer or by hand.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="199"/>
+        <source>Counts what is in your library right now.</source>
+        <translation>Counts what is in your library right now.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="201"/>
+        <source>Readary cannot see this one — tap + and − to count it yourself.</source>
+        <translation>Readary cannot see this one — tap + and − to count it yourself.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="203"/>
+        <source>Measured from your reading sessions.</source>
+        <translation>Measured from your reading sessions.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="210"/>
+        <source>Milestones</source>
+        <translation>Milestones</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="212"/>
+        <source>Habits</source>
+        <translation>Habits</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="214"/>
+        <source>Explorer</source>
+        <translation>Explorer</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="216"/>
+        <source>Feats</source>
+        <translation>Feats</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="218"/>
+        <source>Secret</source>
+        <translation>Secret</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="220"/>
+        <source>My challenges</source>
+        <translation>My challenges</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="222"/>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="232"/>
+        <source>Living legend</source>
+        <translation>Living legend</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="234"/>
+        <source>Sage</source>
+        <translation>Sage</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="236"/>
+        <source>Scholar</source>
+        <translation>Scholar</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="238"/>
+        <source>Page master</source>
+        <translation>Page master</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="242"/>
+        <source>Book lover</source>
+        <translation>Book lover</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="243"/>
+        <source>Novice reader</source>
+        <translation>Novice reader</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="248"/>
+        <source>%1m</source>
+        <translation>%1m</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengesController</name>
+</context>
+<context>
+    <name>ChallengesControllerTest</name>
+</context>
+<context>
+    <name>ChallengesEmptyState</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="18"/>
+        <source>Finish a series</source>
+        <translation>Finish a series</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="26"/>
+        <source>A thousand pages</source>
+        <translation>A thousand pages</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="34"/>
+        <source>A week without a break</source>
+        <translation>A week without a break</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="42"/>
+        <source>New voices</source>
+        <translation>New voices</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="52"/>
+        <source>A season of %1</source>
+        <translation>A season of %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="77"/>
+        <source>Your own challenges</source>
+        <translation>Your own challenges</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="87"/>
+        <source>Set yourself a quest — a genre, an author, a streak or anything you count by hand. Each one completed is worth %1 XP. Start from one of these:</source>
+        <translation>Set yourself a quest — a genre, an author, a streak or anything you count by hand. Each one completed is worth %1 XP. Start from one of these:</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="120"/>
+        <source>Create from scratch</source>
+        <translation>Create from scratch</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengesPage</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="36"/>
+        <source>Challenge accepted!</source>
+        <translation>Challenge accepted!</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="38"/>
+        <source>Could not create the challenge</source>
+        <translation>Could not create the challenge</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="105"/>
+        <source>Challenges</source>
+        <translation>Challenges</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="195"/>
+        <source>%n new achievement(s) unlocked!</source>
+        <translation>
+            <numerusform>%n new achievement unlocked!</numerusform>
+            <numerusform>%n new achievements unlocked!</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="205"/>
+        <source>Got it</source>
+        <translation>Got it</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="220"/>
+        <source>All</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="224"/>
+        <source>Built-in</source>
+        <translation>Built-in</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <source>Mine · %1</source>
+        <translation>Mine · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <source>Mine</source>
+        <translation>Mine</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="277"/>
+        <source>In progress · %1</source>
+        <translation>In progress · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="292"/>
+        <source>Completed · %1</source>
+        <translation>Completed · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="307"/>
+        <source>Time is up · %1</source>
+        <translation>Time is up · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="335"/>
+        <source>Delete this challenge?</source>
+        <translation>Delete this challenge?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="336"/>
+        <source>Its progress goes with it. Your books and reading sessions stay in the library.</source>
+        <translation>Its progress goes with it. Your books and reading sessions stay in the library.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="337"/>
+        <source>Delete</source>
+        <translation>Delete</translation>
+    </message>
+</context>
+<context>
     <name>CharacterDTO</name>
 </context>
 <context>
@@ -1429,6 +2309,24 @@
 </context>
 <context>
     <name>Main</name>
+    <message>
+        <location filename="../qml/Main.qml" line="25"/>
+        <source>Achievement unlocked: %1</source>
+        <translation>Achievement unlocked: %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="27"/>
+        <source>Achievement unlocked: %1 and %n more</source>
+        <translation>
+            <numerusform>Achievement unlocked: %1 and %n more</numerusform>
+            <numerusform>Achievement unlocked: %1 and %n more</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="78"/>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -1471,6 +2369,185 @@
 </context>
 <context>
     <name>NavigationControllerTest</name>
+</context>
+<context>
+    <name>NewChallengeForm</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="87"/>
+        <source>How many pages...</source>
+        <translation>How many pages...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="89"/>
+        <source>How many minutes...</source>
+        <translation>How many minutes...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="91"/>
+        <source>How many days in a row...</source>
+        <translation>How many days in a row...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="93"/>
+        <source>How many genres...</source>
+        <translation>How many genres...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="95"/>
+        <source>How many authors...</source>
+        <translation>How many authors...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="97"/>
+        <source>How many steps...</source>
+        <translation>How many steps...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="99"/>
+        <source>How many books...</source>
+        <translation>How many books...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="108"/>
+        <source>by %1</source>
+        <translation>by %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="110"/>
+        <source>no deadline</source>
+        <translation>no deadline</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="117"/>
+        <source>You count this one yourself with + and −.</source>
+        <translation>You count this one yourself with + and −.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="123"/>
+        <source>Counts from today on. A finished book is dated by its last logged reading session, so log at least one with the timer or by hand.</source>
+        <translation>Counts from today on. A finished book is dated by its last logged reading session, so log at least one with the timer or by hand.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="125"/>
+        <source>Counts your reading from today on.</source>
+        <translation>Counts your reading from today on.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="148"/>
+        <source>New challenge</source>
+        <translation>New challenge</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="195"/>
+        <source>Name it, e.g. Summer of fantasy</source>
+        <translation>Name it, e.g. Summer of fantasy</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="202"/>
+        <source>What counts</source>
+        <translation>What counts</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="215"/>
+        <source>Books</source>
+        <translation>Books</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="219"/>
+        <source>Pages</source>
+        <translation>Pages</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="223"/>
+        <source>Time</source>
+        <translation>Time</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="227"/>
+        <source>A genre</source>
+        <translation>A genre</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="231"/>
+        <source>An author</source>
+        <translation>An author</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="235"/>
+        <source>Genre variety</source>
+        <translation>Genre variety</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="239"/>
+        <source>Author variety</source>
+        <translation>Author variety</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="243"/>
+        <source>Streak</source>
+        <translation>Streak</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="247"/>
+        <source>By hand</source>
+        <translation>By hand</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="267"/>
+        <source>Which genre?</source>
+        <translation>Which genre?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="267"/>
+        <source>Which author?</source>
+        <translation>Which author?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="303"/>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="386"/>
+        <source>Deadline</source>
+        <translation>Deadline</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="316"/>
+        <source>None</source>
+        <translation>None</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="320"/>
+        <source>A week</source>
+        <translation>A week</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="324"/>
+        <source>A month</source>
+        <translation>A month</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="328"/>
+        <source>3 months</source>
+        <translation>3 months</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="332"/>
+        <source>Pick a date</source>
+        <translation>Pick a date</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="352"/>
+        <source>A note for yourself (optional)</source>
+        <translation>A note for yourself (optional)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="377"/>
+        <source>Create challenge</source>
+        <translation>Create challenge</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="394"/>
+        <source>Pick a day from today on</source>
+        <translation>Pick a day from today on</translation>
+    </message>
 </context>
 <context>
     <name>NewGoalForm</name>
@@ -2182,6 +3259,9 @@
     <name>SectionHeader</name>
 </context>
 <context>
+    <name>SegmentTabs</name>
+</context>
+<context>
     <name>SettingsController</name>
 </context>
 <context>
@@ -2321,6 +3401,9 @@
     <name>readary::controllers::BookStatisticsController</name>
 </context>
 <context>
+    <name>readary::controllers::ChallengesController</name>
+</context>
+<context>
     <name>readary::controllers::GlobalBookSearchController</name>
 </context>
 <context>
@@ -2366,6 +3449,12 @@
     <name>readary::models::BookSortFilterProxyModel</name>
 </context>
 <context>
+    <name>readary::models::ChallengeFilterProxyModel</name>
+</context>
+<context>
+    <name>readary::models::ChallengeListModel</name>
+</context>
+<context>
     <name>readary::models::FontModel</name>
 </context>
 <context>
@@ -2402,6 +3491,12 @@
     <name>readary::services::BookTable</name>
 </context>
 <context>
+    <name>readary::services::ChallengeCatalog</name>
+</context>
+<context>
+    <name>readary::services::ChallengeTable</name>
+</context>
+<context>
     <name>readary::services::EmojiResolver</name>
 </context>
 <context>
@@ -2418,6 +3513,9 @@
 </context>
 <context>
     <name>readary::services::PdfSource</name>
+</context>
+<context>
+    <name>readary::services::ReadingHistory</name>
 </context>
 <context>
     <name>readary::services::ReadingPhase</name>

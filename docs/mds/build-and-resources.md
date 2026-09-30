@@ -56,9 +56,16 @@ Key bits in [CMakeLists.txt](../../CMakeLists.txt):
   builds PDFium alone, not Chromium — but it is still by far the longest
   dependency build in the tree, so expect a first `bootstrap`/`compile` after
   a clean checkout to take a while.
-- **Android** — Qt comes from aqt instead, so the module is requested in
-  `AqtProvider._MODULES_BY_TARGET` (`qtpdf`). An Android tree installed before
-  that entry existed needs `python bootstrap.py bootstrap -d android` again.
+- **Android** — Qt comes from aqt, and aqt serves **no** `qtpdf` for Android
+  (checked for 6.8.0 through 6.12.0; only the desktop repo has it). So on
+  Android `find_package` asks for `Pdf` as an `OPTIONAL_COMPONENT`; without it
+  `READARY_HAS_QTPDF` stays undefined, `PdfMetadataReader::read` returns an
+  empty (invalid) info, and `BookController` refuses to attach a PDF ("That
+  file could not be read as a PDF"). Configure prints a warning saying so.
+  Desktop still requires the module. `AqtProvider` requests `qtpdf` only for
+  the host (desktop) Qt, and `_looks_installed` checks each requested module's
+  own `Qt6<Name>Config.cmake`, so a prefix installed before a module joined
+  the list gets it added on the next `bootstrap`.
 
 ### Include paths
 

@@ -11,6 +11,7 @@ namespace readary::services {
 class BookTable;
 class BookFileStore;
 class GoalTable;
+class ChallengeTable;
 } // namespace readary::services
 
 namespace readary::models {
@@ -22,6 +23,7 @@ class BookController;
 class BookFilterController;
 class BookStatisticsController;
 class GoalsController;
+class ChallengesController;
 class NavigationController;
 class ProfileController;
 class ReadingStatisticsController;
@@ -55,6 +57,7 @@ private:
   std::shared_ptr<services::BookTable> _bookTable;
   std::shared_ptr<services::BookFileStore> _bookFileStore;
   std::shared_ptr<services::GoalTable> _goalTable;
+  std::shared_ptr<services::ChallengeTable> _challengeTable;
 
   models::BookListModel *_bookListModel{nullptr};
   controllers::BookController *_bookController{nullptr};
@@ -66,6 +69,7 @@ private:
   controllers::ProfileController *_profileController{nullptr};
   controllers::ReadingStatisticsController *_readingStatisticsController{nullptr};
   controllers::GoalsController *_goalsController{nullptr};
+  controllers::ChallengesController *_challengesController{nullptr};
 };
 
 } // namespace readary::core

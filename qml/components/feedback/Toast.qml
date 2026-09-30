@@ -7,11 +7,13 @@ SurfaceCard {
 
     property alias message: messageText.text
     property alias duration: hideTimer.interval
+    property string glyph: ""
 
     property bool _showing: false
 
-    function show(text) {
+    function show(text, glyph) {
         root.message = text;
+        root.glyph = glyph === undefined ? "" : glyph;
         _showing = true;
         hideTimer.restart();
     }
@@ -51,8 +53,17 @@ SurfaceCard {
         }
         spacing: Geometry.spacing.md
 
+        IconGlyph {
+            id: emojiIcon
+            Layout.alignment: Qt.AlignVCenter
+            visible: root.glyph.length > 0
+            glyph: root.glyph
+            size: Geometry.size.iconLg
+        }
+
         Rectangle {
             id: iconCircle
+            visible: root.glyph.length === 0
             Layout.preferredWidth: Geometry.size.iconLg
             Layout.preferredHeight: Geometry.size.iconLg
             Layout.alignment: Qt.AlignVCenter

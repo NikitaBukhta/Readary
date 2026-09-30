@@ -8,7 +8,14 @@ set(CMAKE_AUTORCC ON)
 
 # Minimum Qt version — not pinned to an exact release, any newer Qt6 works.
 set(QT_MINIMUM_VERSION 6.8)
-find_package(Qt6 ${QT_MINIMUM_VERSION} REQUIRED COMPONENTS Quick Sql Svg Network Pdf)
+# Qt PDF is required on desktop but optional on Android: no Qt release that
+# aqt serves ships it for Android. Without it PdfMetadataReader reads nothing,
+# so attaching a PDF to a book is refused on that build.
+if(ANDROID)
+    find_package(Qt6 ${QT_MINIMUM_VERSION} REQUIRED COMPONENTS Quick Sql Svg Network OPTIONAL_COMPONENTS Pdf)
+else()
+    find_package(Qt6 ${QT_MINIMUM_VERSION} REQUIRED COMPONENTS Quick Sql Svg Network Pdf)
+endif()
 
 qt_standard_project_setup(REQUIRES ${QT_MINIMUM_VERSION})
 
@@ -88,6 +95,7 @@ endforeach()
 set_source_files_properties(qml/utils/Geometry.qml             PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/utils/Styles.qml               PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/utils/Format.qml               PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+set_source_files_properties(qml/utils/ChallengeText.qml        PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/theme/Theme.qml                PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/components/feedback/ToastService.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
@@ -112,7 +120,13 @@ foreach(_header IN LISTS LIB_SOURCES)
 endforeach()
 list(REMOVE_DUPLICATES _LIB_HEADER_DIRS)
 target_include_directories(ReadaryCore PRIVATE ${_LIB_HEADER_DIRS})
-target_link_libraries(ReadaryCore PUBLIC Qt6::Core Qt6::Sql Qt6::Quick Qt6::Svg Qt6::Network Qt6::Pdf)
+target_link_libraries(ReadaryCore PUBLIC Qt6::Core Qt6::Sql Qt6::Quick Qt6::Svg Qt6::Network)
+if(TARGET Qt6::Pdf)
+    target_link_libraries(ReadaryCore PUBLIC Qt6::Pdf)
+    target_compile_definitions(ReadaryCore PUBLIC READARY_HAS_QTPDF)
+else()
+    message(WARNING "Qt PDF not found: attaching a PDF to a book is disabled in this build")
+endif()
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/ReadarySecrets.cmake)
 set(_SECRETS_FILE ${CMAKE_CURRENT_SOURCE_DIR}/secrets/api_keys.env)

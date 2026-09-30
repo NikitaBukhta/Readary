@@ -5,9 +5,9 @@ import QtQuick
 QtObject {
     id: root
 
-    signal requested(string message)
+    signal requested(string message, string glyph)
 
-    function show(message) {
-        root.requested(message);
+    function show(message, glyph) {
+        root.requested(message, glyph === undefined ? "" : glyph);
     }
 }

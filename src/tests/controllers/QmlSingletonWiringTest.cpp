@@ -1,12 +1,14 @@
 #include "controllers/BookController.hpp"
 #include "controllers/BookFilterController.hpp"
 #include "controllers/BookStatisticsController.hpp"
+#include "controllers/ChallengesController.hpp"
 #include "controllers/GoalsController.hpp"
 #include "controllers/NavigationController.hpp"
 #include "controllers/ProfileController.hpp"
 #include "controllers/ReadingStatisticsController.hpp"
 #include "controllers/SettingsController.hpp"
 #include "models/books/list/BookListModel.hpp"
+#include "services/storage/ChallengeTable.hpp"
 #include "services/storage/GoalTable.hpp"
 #include "support/TempLibrary.hpp"
 
@@ -23,12 +25,14 @@ using Qt::StringLiterals::operator""_s;
 using readary::controllers::BookController;
 using readary::controllers::BookFilterController;
 using readary::controllers::BookStatisticsController;
+using readary::controllers::ChallengesController;
 using readary::controllers::GoalsController;
 using readary::controllers::NavigationController;
 using readary::controllers::ProfileController;
 using readary::controllers::ReadingStatisticsController;
 using readary::controllers::SettingsController;
 using readary::models::BookListModel;
+using readary::services::ChallengeTable;
 using readary::services::GoalTable;
 using readary::tests::makeBook;
 using readary::tests::TempLibrary;
@@ -108,6 +112,8 @@ private slots:
   void readingStatisticsController_staysOwnedByCpp();
   void goalsController_createReturnsTheRegisteredInstance();
   void goalsController_staysOwnedByCpp();
+  void challengesController_createReturnsTheRegisteredInstance();
+  void challengesController_staysOwnedByCpp();
 
   void controllers_exposeTheirModelsToQml();
   void bookController_exposesItsQmlInvokables();
@@ -239,6 +245,18 @@ void QmlSingletonWiringTest::goalsController_staysOwnedByCpp() {
   GoalsController::setInstance(nullptr);
 }
 
+void QmlSingletonWiringTest::challengesController_createReturnsTheRegisteredInstance() {
+  ChallengesController controller{std::make_shared<ChallengeTable>(_library.db()), _library.books(), nullptr};
+  verifyCreateReturnsTheRegisteredInstance(&controller);
+  ChallengesController::setInstance(nullptr);
+}
+
+void QmlSingletonWiringTest::challengesController_staysOwnedByCpp() {
+  ChallengesController controller{std::make_shared<ChallengeTable>(_library.db()), _library.books(), nullptr};
+  verifyCppKeepsOwnership(&controller);
+  ChallengesController::setInstance(nullptr);
+}
+
 void QmlSingletonWiringTest::controllers_exposeTheirModelsToQml() {
   // QML never touches a model directly — it reads one off a controller
   // property. Renaming a property silently breaks every binding on it.
@@ -288,6 +306,19 @@ void QmlSingletonWiringTest::controllers_exposeTheirModelsToQml() {
   QVERIFY(goals.indexOfEnumerator("Metric") >= 0);
   QVERIFY(goals.indexOfEnumerator("Period") >= 0);
   QVERIFY(goals.indexOfEnumerator("Pace") >= 0);
+  const QMetaObject &challenges = ChallengesController::staticMetaObject;
+  for (const char *property : {"challenges", "source", "category", "xp", "level", "levelFloorXp", "nextLevelXp",
+                               "unlockedTiers", "totalTiers", "completedCount", "totalCount", "customCount", "newCount",
+                               "currentStreak", "genreSuggestions", "authorSuggestions"}) {
+    QVERIFY2(hasQmlProperty(challenges, property), property);
+  }
+  for (const char *method : {"createChallenge", "deleteChallenge", "adjustProgress", "setPinned", "markSeen",
+                             "markAllSeen", "details", "refresh", "challengeUnlocked"}) {
+    QVERIFY2(findMethod(challenges, method).isValid(), method);
+  }
+  for (const char *enumerator : {"Source", "Category", "Section", "Metric"}) {
+    QVERIFY2(challenges.indexOfEnumerator(enumerator) >= 0, enumerator);
+  }
   QVERIFY(reading.indexOfEnumerator("Period") >= 0);
   QVERIFY(reading.indexOfEnumerator("Granularity") >= 0);
 

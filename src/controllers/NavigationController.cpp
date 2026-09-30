@@ -58,7 +58,7 @@ NavigationController::PageInfo NavigationController::pageInfo(Page page) {
   case Page::GoalsPage:
     return {.url = QUrl{u"qrc:/qt/qml/Library/pages/goalsPage/GoalsPage.qml"_s}, .level = 1};
   case Page::ChallengesPage:
-    return {.url = QUrl{u"qrc:/qt/qml/Library/pages/mainPage/MainPage.qml"_s}, .level = 1};
+    return {.url = QUrl{u"qrc:/qt/qml/Library/pages/challengesPage/ChallengesPage.qml"_s}, .level = 1};
   }
   Q_UNREACHABLE_RETURN({});
 }

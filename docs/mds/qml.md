@@ -31,6 +31,13 @@ qml/
       NewGoalForm.qml              Metric, then a Google-Calendar-style repeat: Day/Week/Month/Year × every N, start, ends never / on a date / after N times; or a one-off span
       GoalProgressCard.qml         One goal: title + period, bar + count, pace line; "⋮" delete menu, −/+ for hand-counted goals
       GoalsEmptyState.qml          No active goal: one-tap presets + "Create your own"
+    challengesPage/
+      ChallengesPage.qml           Level card, NEW banner, All/Built-in/Mine tabs + category chips, then in progress / completed / time is up — bound to ChallengesController
+      ChallengeCard.qml            One challenge: icon tile, title + NEW / tier badge / pin, description, bar + count, deadline or completion date, −/+ for hand-counted ones
+      ChallengeLevelCard.qml       Reader level ring, rank, XP to the next level, tiers / completed / streak figures
+      ChallengeDetailSheet.qml     Popup: hero icon, category, progress, every tier with its date and XP, how it is counted; pin, −/+, delete
+      NewChallengeForm.qml         Icon, name, what counts (9 kinds), genre/author with suggestions, target, deadline, optional note
+      ChallengesEmptyState.qml     "Mine" with nothing yet: one-tap templates that prefill the form
     readingStatisticsPage/
       ReadingStatisticsPage.qml    Whole-library statistics, bound to ReadingStatisticsController.statistics; reached from ProfilePage, so it carries a back arrow
       PeriodSelector.qml           Current-period chip opening an ActionMenu of Day / Week / Month / Year / All time / Custom + the dates it covers
@@ -80,6 +87,7 @@ qml/
       AppSearchField.qml           Pill-shaped text field with magnifier glyph
       ChoiceRow.qml                Equal-width FilterChips, one of which is `current`; emits picked(value)
       NumberStepper.qml            − value + between `from` and `to`; the form's "every N" and "N times"
+      SegmentTabs.qml              Horizontally scrollable pill tabs, the selected one filled with Theme.primary; emits picked(value)
       FormField.qml                FieldLabel + filled input box; single-line or multiline, optional digits-only
       FieldLabel.qml               Caption above a form input
       RangeField.qml               From/to numeric pair used by the filter sheet (pages, year, rating)
@@ -99,7 +107,7 @@ qml/
       ProgressRing.qml             Canvas-based circular progress
       LoadingSpinner.qml           Indeterminate spinner shown while an online search is in flight
       Toast.qml                    Transient message banner anchored under the window top
-      ToastService.qml             Singleton: the queue Toast renders; call `ToastService.show(text)`
+      ToastService.qml             Singleton: the queue Toast renders; call `ToastService.show(text)`, or `show(text, emoji)` to replace the "!" badge with an emoji
     lists/
       BookListRow.qml              Vertical-list book row (cover + meta)
       CategoryRow.qml              "Want to read 4 books >" row
@@ -120,6 +128,7 @@ qml/
     Geometry.qml                   Singleton: spacing/radius/size/chart sub-specs
     Styles.qml                     Singleton: font sizes, weights, elevation, opacity, duration, progressBar
     Format.qml                     Singleton: locale-aware duration (h/m/s), K/M-suffixed compact numbers, entry stamp formatting, and the `blank` dash for a value that does not exist
+    ChallengeText.qml              Singleton: every challenge's title / description / hint by catalog key and metric, category and rank names, tier numerals, medal colours
 ```
 
 Sub-folders are for humans only — `qt_add_qml_module` registers every `.qml`
@@ -584,6 +593,51 @@ Layout, top → bottom:
 
 Both sections are two `Repeater`s over the one `GoalListModel`, each hiding
 the other's rows; the model already orders active before archived.
+
+### `ChallengesPage.qml`
+
+Bottom-nav destination (level 1). Bound to `ChallengesController` only
+([controllers.md](controllers.md#challengescontroller)); calls `refresh()` on
+open. It is deliberately not a second goals page: nothing here has a period
+or a pace — it is a collection of achievements over the whole history.
+Layout, top → bottom:
+
+1. Header — "Challenges" + a round "+" that toggles `NewChallengeForm`.
+2. `NewChallengeForm` — icon grid, a name, *what counts* as `FilterChip`s
+   (Books, Pages, Time, A genre, An author, Genre variety, Author variety,
+   Streak, By hand), a genre / author field with the library's most used ones
+   as chips, the target, a deadline (None / A week / A month / 3 months / a
+   date from `DateRangeSheet`) and an optional note. A preview line reads the
+   challenge back through `ChallengeText.description`. Creating switches the
+   tab to Mine.
+3. `ChallengeLevelCard` — a `ProgressRing` round the level number, the rank
+   name, XP and what is left to the next level, then tiers unlocked /
+   completed / current day streak.
+4. A NEW banner while `newCount > 0`; "Got it" calls `markAllSeen()`.
+5. `SegmentTabs` All / Built-in / Mine (with the count), and — except on
+   Mine — a scrollable row of category `FilterChip`s. Both write straight to
+   the controller's `source` / `category`.
+6. `ChallengesEmptyState` on Mine with nothing yet — templates that prefill
+   the form rather than create blindly (one uses the library's top genre).
+7. "In progress", "Completed" and "Time is up" — the cards are a `ListView`
+   over the proxy with `section.property: "section"` (the proxy sorts by
+   section first), and items 2–6 are its `header`. A `ListView` builds only
+   the cards on screen: the first cut used three `Repeater`s in a `Flickable`,
+   each instantiating every row and hiding two thirds, and ~100 shadowed cards
+   made the page take over two seconds to open. For the same reason the form,
+   the empty state, the detail sheet, the delete dialog and a card's −/+
+   buttons sit behind `Loader`s and are built only when shown.
+
+A `ChallengeCard` follows the reference design — tinted icon tile, title,
+description, thick bar and `current/target` — and adds the NEW badge, the
+highest tier reached as a medal-coloured numeral, a 📌 when pinned, the
+deadline or completion date, and −/+ for a hand-counted challenge. A secret
+not yet earned shows 🔒 "Secret challenge" and no numbers. A tap opens
+`ChallengeDetailSheet`, which also marks the challenge seen.
+
+Unlocks surface anywhere in the app: `Main.qml` listens to
+`challengeUnlocked`, collects what lands in one refresh for
+`Styles.duration.normal`, and shows a single 🏆 toast ("… and 2 more").
 
 ### `ReadingStatisticsPage.qml`
 

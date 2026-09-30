@@ -16,6 +16,17 @@ ApplicationWindow {
 
     readonly property var _retranslatableLoaders: [pageLoader, bottomNavBarLoader]
 
+    property var _unlocked: []
+
+    function _announceUnlocks(): void {
+        const names = root._unlocked;
+        root._unlocked = [];
+        if (names.length === 1)
+            ToastService.show(qsTr("Achievement unlocked: %1").arg(names[0]), "🏆");
+        else if (names.length > 1)
+            ToastService.show(qsTr("Achievement unlocked: %1 and %n more", "", names.length - 1).arg(names[0]), "🏆");
+    }
+
     Loader {
         id: pageLoader
         anchors.fill: parent
@@ -48,8 +59,24 @@ ApplicationWindow {
 
     Connections {
         target: ToastService
-        function onRequested(message) {
-            toast.show(message);
+        function onRequested(message, glyph) {
+            toast.show(message, glyph);
+        }
+    }
+
+    Timer {
+        id: unlockBatch
+        interval: Styles.duration.normal
+        onTriggered: root._announceUnlocks()
+    }
+
+    Connections {
+        target: ChallengesController
+        function onChallengeUnlocked(key: string, tier: int, title: string, icon: string): void {
+            const details = ChallengesController.details(key);
+            const name = ChallengeText.title(key, title);
+            root._unlocked.push(details.tiers.length > 1 ? qsTr("%1 %2").arg(name).arg(ChallengeText.tierName(tier - 1)) : name);
+            unlockBatch.restart();
         }
     }
 

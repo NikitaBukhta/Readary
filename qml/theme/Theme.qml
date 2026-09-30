@@ -79,5 +79,11 @@ QtObject {
     readonly property color positive: "#16A34A"
     readonly property color caution: "#D97706"
 
+    readonly property color medalBronze: "#C47A3A"
+    readonly property color medalSilver: "#94A3B8"
+    readonly property color medalGold: "#EAB308"
+    readonly property color medalPlatinum: "#14B8A6"
+    readonly property color medalDiamond: "#8B5CF6"
+
     readonly property string fontFamily: SettingsController.fontModel.currentFamily
 }

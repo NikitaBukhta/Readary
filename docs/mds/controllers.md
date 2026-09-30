@@ -20,6 +20,9 @@ with `QQmlEngine::CppOwnership`.
 - `GoalsController` — the reader's goals (books/pages/time/hand-counted,
   repeating every N days/weeks/months/years or over one date span) and how far
   each one has got.
+- `ChallengesController` — achievements: a built-in catalog of tiered
+  challenges measured over the whole reading history, the reader's own
+  challenges, and the XP / level they add up to.
 - `BookFilterController` — the filter criteria shared by the library lists and
   the online search; see [filtering.md](filtering.md).
 - `GlobalBookSearchController` — the online catalog search; see
@@ -601,6 +604,99 @@ end never archives.
 | [src/services/dto/GoalProgressDTO.hpp](../../src/services/dto/GoalProgressDTO.hpp) | Measured progress + `GoalPace` |
 | [src/qmltypes/GoalProgressObject.hpp](../../src/qmltypes/GoalProgressObject.hpp) | Q_GADGET wrapper at the QML boundary |
 
+## `ChallengesController`
+
+Backs [`ChallengesPage`](../../qml/pages/challengesPage/ChallengesPage.qml) and
+the "achievement unlocked" toast in [`Main.qml`](../../qml/Main.qml).
+Challenges are **not goals**: a goal is a recurring target with a pace, a
+challenge is an achievement over the reader's whole history. The built-in ones
+live in code ([`ChallengeCatalog`](../../src/services/challenges/ChallengeCatalog.cpp)
+— 32 challenges in five categories, 91 tiers), each a ladder of tiers over one
+measure (books finished, longest streak, most books inside any 90 days, a
+session past midnight, …). Reaching a tier earns `basePoints × (tier + 1)` XP;
+XP adds up to a reader level. The reader's own challenges are rows in
+`challenges` (see [database.md](database.md)) with one target, counted from the
+day they were made, optionally until a deadline.
+
+Nothing about progress is stored: every `refresh()` re-measures the catalog and
+the stored challenges from `books` and `reading_sessions`, like goals. The only
+reader state is `challenge_state` — whether a challenge is pinned, and how many
+of its tiers the reader has already been shown (`seen_tiers`), which is what
+the **NEW** badge compares against.
+
+`AppInitializer` wires `refresh()` to `BookListModel::modelReset` and
+`BookController::readingJournalChanged`, and calls it once at start-up so the
+first measurement is the baseline. From then on a tier that lands during a
+refresh fires `challengeUnlocked` — after the model and summary are updated, so a handler reads the new state. It compares against a per-run high-water mark (and `seen_tiers`), so losing a tier and regaining it does not toast twice. `Main.qml` batches unlocks into one toast.
+"Today" comes from a `Clock` so tests pin it.
+
+### QML-visible API
+
+| Member | Kind | Purpose |
+|--------|------|---------|
+| `challenges` | property (RO, `ChallengeFilterProxyModel*`) | the list the page shows — filtered by `source` / `category`, grouped by section (in progress, completed, time is up) for the page's `ListView` sections, then ordered pinned → new → closest to done, locked secrets last, completed most recent first. Carries `activeCount` / `completedCount` / `expiredCount` for the section captions |
+| `source` | property (R/W, `Source`) | `All`, `BuiltIn` or `Mine`; out-of-range writes are ignored |
+| `category` | property (R/W, `Category`) | `AnyCategory` (-1) or one category; out-of-range writes are ignored. Ignored on `Mine` — the chips are hidden there, so a category picked on another tab must not empty it |
+| `xp`, `level`, `levelFloorXp`, `nextLevelXp` | properties (RO, `int`) | the reader level. Level *n* starts at `50 × n(n−1)/2` XP |
+| `unlockedTiers` / `totalTiers`, `completedCount` / `totalCount`, `customCount`, `newCount` | properties (RO, `int`) | summary figures over every challenge, ignoring the filter |
+| `currentStreak` | property (RO, `int`) | consecutive reading days ending today (or yesterday, before today's session) |
+| `customPoints` | property (CONSTANT, `int`) | XP for completing a challenge of one's own |
+| `genreSuggestions` / `authorSuggestions` | properties (RO, `QStringList`) | the library's most used genres / authors, for the form |
+| `createChallenge(title, description, icon, metric, target, filter, endIso)` | `Q_INVOKABLE` → `bool` | stores a challenge starting today. Only the creatable metrics (`BooksFinished` … `AuthorBooks`) are accepted; `filter` is required for `GenreBooks` / `AuthorBooks` and dropped otherwise; `endIso` empty = no deadline. `false` on a blank title, `target <= 0`, an unreadable or past deadline |
+| `deleteChallenge(id)` | `Q_INVOKABLE` → `bool` | drops the row and its state |
+| `adjustProgress(id, delta)` | `Q_INVOKABLE` → `bool` | steps a `Manual` challenge, clamped at 0; `false` for a measured one and once its deadline has passed (a stray − must not turn a finished challenge into an expired one) |
+| `setPinned(key, pinned)` | `Q_INVOKABLE` → `bool` | pins a challenge to the top. Refused for a locked secret |
+| `markSeen(key)` / `markAllSeen()` | `Q_INVOKABLE` | clears the NEW badge (writes `seen_tiers`) |
+| `details(key)` | `Q_INVOKABLE` → `ChallengeProgressObject` | the full row for the detail sheet — every tier, the date each was reached, `basePoints`. `valid` is false for an unknown key |
+| `refresh()` | `Q_INVOKABLE` | re-measures everything |
+| `challengeUnlocked(key, tier, title, icon)` | signal | a tier landed while the app was running. `title` / `icon` are only set for the reader's own challenge; QML names a built-in one from its key |
+| `Source`, `Category`, `Section`, `Metric` | `Q_ENUM` | mirror the `std::uint8_t` enums in [`ChallengeDTO.hpp`](../../src/services/dto/ChallengeDTO.hpp) / [`ChallengeProgressDTO.hpp`](../../src/services/dto/ChallengeProgressDTO.hpp); `static_assert`s against `Count` catch drift |
+
+`ChallengeListModel` roles: `key`, `customId`, `category`, `metric`, `param`,
+`filter`, `title`, `description`, `icon`, `secret`, `hidden` (a secret not yet
+earned), `tiers`, `tierCount`, `tiersAchieved`, `current`, `target` (the next
+tier, or the last once complete), `ratio`, `points`, `nextPoints`,
+`achievedOn`, `endsOn`, `daysLeft` (-1 without a deadline), `section`
+(`Active` / `Completed` / `Expired`), `pinned`, `isNew`, `custom`. Like
+`GoalListModel`, `setChallenges()` syncs row by row on the key instead of
+resetting. Display text — titles, descriptions, hints, rank names — lives in
+the [`ChallengeText`](../../qml/utils/ChallengeText.qml) QML singleton, keyed
+by catalog key and metric, so the C++ side carries no strings.
+
+### How progress is measured
+
+[`ChallengeEvaluator`](../../src/services/challenges/ChallengeEvaluator.hpp)
+digests the library once per refresh into a `ReadingHistory` — sessions sorted,
+reading days, finished books dated by their **last** session (the same rule as
+the statistics, see [When a book counts as finished](#when-a-book-counts-as-finished))
+— and turns each metric into a *timeline*: a list of `(date, value)` steps
+that never goes down. `current` is the last value; a tier is reached on the
+date of the first step at or above it. That is how every tier knows its date
+without anything being stored. "Best ever" measures (longest streak, best
+90-day window, most pages in a session) are running maxima, so a broken streak
+keeps its tier. Events with no date — a rating, a finished book with no
+journal — count, but their tier has no date. A reader's own challenge measures
+only inside its `starts_on..ends_on` window; one past its deadline and short
+of the target is `Expired`.
+
+Hours are local: a morning session starts 05:00–09:59, a night one 22:00–03:59;
+"past midnight" is a session whose end falls on a later day than its start.
+
+### File map
+
+| File | Purpose |
+|------|---------|
+| [src/controllers/ChallengesController.hpp](../../src/controllers/ChallengesController.hpp) | Properties, enums, invokables, singleton wiring |
+| [src/controllers/ChallengesController.cpp](../../src/controllers/ChallengesController.cpp) | Validation, refresh, summary, unlock detection |
+| [src/models/challenges/ChallengeListModel.hpp](../../src/models/challenges/ChallengeListModel.hpp) | One row per challenge |
+| [src/models/challenges/ChallengeFilterProxyModel.hpp](../../src/models/challenges/ChallengeFilterProxyModel.hpp) | Source / category filter, ordering, section counts |
+| [src/services/challenges/ChallengeCatalog.hpp](../../src/services/challenges/ChallengeCatalog.hpp) | Built-in definitions, level curve |
+| [src/services/challenges/ChallengeEvaluator.hpp](../../src/services/challenges/ChallengeEvaluator.hpp) | `ReadingHistory`, metric timelines, tiers, deadlines |
+| [src/services/storage/ChallengeTable.hpp](../../src/services/storage/ChallengeTable.hpp) | CRUD over `challenges`, `challenge_state` |
+| [src/services/dto/ChallengeDTO.hpp](../../src/services/dto/ChallengeDTO.hpp) | Stored challenge, state, metric/category enums |
+| [src/services/dto/ChallengeProgressDTO.hpp](../../src/services/dto/ChallengeProgressDTO.hpp) | Measured progress + `ChallengeSection` |
+| [src/qmltypes/ChallengeProgressObject.hpp](../../src/qmltypes/ChallengeProgressObject.hpp) | Q_GADGET wrapper for `details()` |
+
 ## `NavigationController`
 
 Tiny stack-based router. Holds a `QStack<Page>`; pushing a page that
@@ -624,7 +720,7 @@ MainPage         = 1   level 1   qrc:/qt/qml/pages/mainPage/MainPage.qml
 CategoryListPage = 2   level 2   qrc:/qt/qml/pages/categoryListPage/CategoryListPage.qml
 SearchPage       = 3   level 1   qrc:/qt/qml/pages/searchPage/SearchPage.qml
 GoalsPage        = 4   level 1   qrc:/qt/qml/pages/goalsPage/GoalsPage.qml
-ChallengesPage   = 5   level 1   (placeholder — falls back to MainPage)
+ChallengesPage   = 5   level 1   qrc:/qt/qml/pages/challengesPage/ChallengesPage.qml
 ProfilePage      = 6   level 1   qrc:/qt/qml/pages/profilePage/ProfilePage.qml
 SettingsPage     = 7   level 2   qrc:/qt/qml/pages/settingsPage/SettingsPage.qml
 AddBookPage        = 8   level 3   qrc:/qt/qml/pages/addBookPage/AddBookPage.qml
@@ -633,9 +729,6 @@ BookStatisticsPage = 10  level 4   qrc:/qt/qml/pages/bookStatisticsPage/BookStat
 ReadingStatisticsPage = 11  level 2   qrc:/qt/qml/pages/readingStatisticsPage/ReadingStatisticsPage.qml
 ```
 
-The remaining placeholder page (`ChallengesPage`) is exposed so
-`BottomNavBar` can drive `currentPage` to it, but its `pageInfo()` entry maps
-to `MainPage`'s URL — it will get a real implementation later.
 `SettingsPage` is level 2 under `ProfilePage`: it is reached from the profile
 page's section list, so its back arrow has to land there rather than unwind to
 the library. It is not a bottom-nav destination of its own.

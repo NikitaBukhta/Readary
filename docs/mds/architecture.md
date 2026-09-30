@@ -116,9 +116,10 @@ src/
   services/
     dto/       BookDTO, CharacterDTO, ReadingSessionDTO, BookStatisticsDTO, LibraryStatisticsDTO,
                ReadingStatisticsDTO, JournalFiguresDTO, StatisticsRange,
-               ReadingGoalDTO, GoalProgressDTO
+               ReadingGoalDTO, GoalProgressDTO, ChallengeDTO, ChallengeProgressDTO
                + the BookStatus / ReadingPhase enums
     storage/   BookTable (CRUD over BookDTO), GoalTable (CRUD over reading goals),
+               ChallengeTable (the reader's own challenges + pin / seen state),
                BookFileStore (per-book files on disk)
     caching/   SearchCache, ReadingProgressCache, ReadingSessionCache
     pdf/       PdfMetadataReader, PdfDocumentInfo, PdfSource (Qt PDF)
@@ -129,8 +130,10 @@ src/
                 ReadingStatisticsCalculator (shelf + journal → whole-library charts for a period),
                 StatisticsPeriods (period → StatisticsRange),
                 GoalProgressCalculator (goal + shelf + journal → progress and pace)
+    challenges/ ChallengeCatalog (built-in tiered challenges, level curve),
+                ChallengeEvaluator (shelf + journal → ReadingHistory → per-challenge tiers)
   qmltypes/    BookDTOObject, BookStatisticsObject, LibraryStatisticsObject,
-               ReadingStatisticsObject, GoalProgressObject (Q_GADGET
+               ReadingStatisticsObject, GoalProgressObject, ChallengeProgressObject (Q_GADGET
                wrappers over the DTOs, exposed by the matching controller to QML)
   models/
     books/
@@ -139,8 +142,9 @@ src/
       filters/ BookFilterStrategy + 4 concrete strategies
       details/ BookCharactersModel, ReadingHistoryModel
     goals/     GoalListModel
+    challenges/ ChallengeListModel, ChallengeFilterProxyModel
     settings/  LanguageModel, FontModel
-  controllers/ BookController, BookFilterController, BookStatisticsController,
+  controllers/ BookController, BookFilterController, BookStatisticsController, ChallengesController,
                GlobalBookSearchController, GoalsController, NavigationController,
                ProfileController, ReadingStatisticsController, SettingsController
   api/
@@ -157,15 +161,17 @@ qml/
     addBookPage/      AddBookPage + cover, pdf and genre pickers for a hand-added book
     searchPage/       SearchPage (online catalog search + import)
     goalsPage/        GoalsPage + new-goal form, goal cards, empty state with presets
+    challengesPage/   ChallengesPage + level card, challenge cards, detail sheet, new-challenge form, templates
     settingsPage/     SettingsPage
   components/  Reusable UI, grouped by role — see [qml.md](qml.md):
     base/ buttons/ input/ display/ feedback/ lists/ navigation/ overlays/
   theme/       Theme singleton + palettes (Pink/Blue/Yellow/Purple)
-  utils/       Geometry, Styles, Format (singletons: tokens + display formatting)
+  utils/       Geometry, Styles, Format, ChallengeText (singletons: tokens + display formatting)
 db/
   db_scripts.qrc  Resource manifest for SQL scripts
   init.sql        Schema (books + side tables: genres, book_genres,
-                  book_characters, reading_sessions, goals)
+                  book_characters, reading_sessions, goals,
+                  challenges, challenge_state)
   test_data.sql   Seed data (debug only)
 docs/
   mds/            These developer docs

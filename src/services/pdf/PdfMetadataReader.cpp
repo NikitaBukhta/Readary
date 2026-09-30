@@ -3,14 +3,21 @@
 #include "utils/IsbnValidator.hpp"
 
 #include <QLoggingCategory>
+
+#ifdef READARY_HAS_QTPDF
 #include <QPdfDocument>
 #include <QPdfSelection>
 #include <QSizeF>
 
 #include <algorithm>
+#endif
 
 namespace {
 Q_LOGGING_CATEGORY(lcPdf, "readary.services.pdf")
+}
+
+#ifdef READARY_HAS_QTPDF
+namespace {
 
 // Where a book actually prints its ISBN: the front matter's copyright page, and
 // failing that the back matter. Bounded on purpose — a 2000-page manual would
@@ -90,3 +97,19 @@ PdfDocumentInfo PdfMetadataReader::read(const QString &filePath, QSize coverSize
 }
 
 } // namespace readary::services
+
+#else
+
+namespace readary::services {
+
+// Built without Qt PDF (Android): nothing can be read, so the caller treats
+// every file the way it treats an unreadable one.
+PdfDocumentInfo PdfMetadataReader::read(const QString &filePath, QSize coverSize) {
+  Q_UNUSED(coverSize)
+  qCWarning(lcPdf) << "Built without Qt PDF, cannot read:" << filePath;
+  return {};
+}
+
+} // namespace readary::services
+
+#endif

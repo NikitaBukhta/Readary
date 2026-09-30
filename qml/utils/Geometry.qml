@@ -82,6 +82,12 @@ QtObject {
         readonly property int dialogPrimaryWidth: 160
         readonly property int stepButton: 30
         readonly property int choiceChipHeight: 38
+        readonly property int challengeIconTile: 56
+        readonly property int challengeHeroIcon: 88
+        readonly property int levelRing: 84
+        readonly property int levelRingStroke: 7
+        readonly property int medalDot: 10
+        readonly property int emojiChoice: 44
 
         readonly property int bottomNavHeight: 68
         readonly property int bottomNavIcon: 22

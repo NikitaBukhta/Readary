@@ -176,6 +176,10 @@ reading_sessions   (id, book_id -> books,
 
 goals              (id, metric, period, repeat_every, target, title,
                     starts_on, ends_on, progress, created_at)
+
+challenges         (id, title, description, icon, metric, target, filter,
+                    starts_on, ends_on, progress, created_at)
+challenge_state    (key, pinned, seen_tiers)
 ```
 
 CHECK constraints enforce ranges on `status` (0..3),
@@ -254,6 +258,29 @@ created) and drops the old table. A stub `CREATE TABLE IF NOT EXISTS
 reading_goals` precedes the copy, so on a database that never had the table the
 three statements are a silent no-op rather than a warning every launch.
 Covered by `GoalTableTest::initScript_movesTheFirstGoalsTableOver`.
+
+`challenges` holds only the reader's **own** challenges — the built-in ones
+are code ([`ChallengeCatalog`](../../src/services/challenges/ChallengeCatalog.cpp))
+and have no rows. `metric` 0..8 mirrors the creatable half of
+[`ChallengeMetric`](../../src/services/dto/ChallengeDTO.hpp) (books, pages,
+minutes, distinct genres, distinct authors, streak, manual, books in one genre,
+books by one author); the rest of that enum backs built-ins only. `filter` is
+the genre or author name and is required (CHECK) for the last two. Progress
+counts from `starts_on` (the day it was made) through `ends_on`, when set, and
+is measured on read like goals; `progress` is used only by the manual metric.
+The CHECKs mirror `CustomChallengeDTO::isValid()`: a non-blank title, a
+positive target, an end not before the start.
+
+`challenge_state` is the little the reader decides about any challenge,
+built-in or not, keyed by the catalog key (`"streak"`) or `"custom:<id>"`:
+`pinned`, and `seen_tiers` — how many tiers were already shown as unlocked, so
+more achieved than that reads as **NEW**. Rows are created on first write
+(`INSERT OR IGNORE` then `UPDATE`); `ChallengeTable::deleteChallenge` removes a
+custom challenge's row with it, since the key is not a foreign key. A built-in
+challenge that leaves the catalog leaves an inert row behind, harmlessly.
+Both tables are new `CREATE TABLE IF NOT EXISTS`, so an existing database picks
+them up on the next launch with no migration. Accessed through
+[`ChallengeTable`](../../src/services/storage/ChallengeTable.hpp).
 
 ## `BookFileStore` (files on disk)
 
@@ -374,6 +401,8 @@ wiring and the `Q_INIT_RESOURCE` quirk in `main.cpp`.
 | [src/services/caching/ReadingSessionCache.hpp](../../src/services/caching/ReadingSessionCache.hpp) / [.cpp](../../src/services/caching/ReadingSessionCache.cpp) | Per-book reading-timer state via QSettings (cross-launch) |
 | [src/services/storage/GoalTable.hpp](../../src/services/storage/GoalTable.hpp) / [.cpp](../../src/services/storage/GoalTable.cpp) | CRUD over `goals` |
 | [src/services/dto/ReadingGoalDTO.hpp](../../src/services/dto/ReadingGoalDTO.hpp) / [.cpp](../../src/services/dto/ReadingGoalDTO.cpp) | Goal row, `GoalMetric`/`GoalPeriod`, validation |
+| [src/services/storage/ChallengeTable.hpp](../../src/services/storage/ChallengeTable.hpp) / [.cpp](../../src/services/storage/ChallengeTable.cpp) | CRUD over `challenges`, pin / seen state in `challenge_state` |
+| [src/services/dto/ChallengeDTO.hpp](../../src/services/dto/ChallengeDTO.hpp) / [.cpp](../../src/services/dto/ChallengeDTO.cpp) | Challenge row, `ChallengeMetric`/`ChallengeCategory`, validation |
 | [db/init.sql](../../db/init.sql) | Schema |
 | [db/test_data.sql](../../db/test_data.sql) | Seed (debug only) |
 | [db/db_scripts.qrc](../../db/db_scripts.qrc) | Resource manifest |

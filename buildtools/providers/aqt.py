@@ -16,11 +16,16 @@ class AqtProvider(ToolProvider):
 
     # Qt 6.8 bundles qtdeclarative in both base archives; passing it explicitly errors out.
     # Qt PDF is a separate module in the Qt installer (it ships in the
-    # qtwebengine repo but does not pull the browser in). PdfMetadataReader
-    # needs it, so the Android build has to install it alongside the base.
+    # qtwebengine repo but does not pull the browser in). aqt serves it for the
+    # desktop host only — asking for it on Android fails the whole install —
+    # so the Android build goes without it (see CMakeLists.txt).
     _MODULES_BY_TARGET: dict[str, list[str]] = {
         "desktop": ["qtpdf"],
-        "android": ["qtpdf"],
+    }
+
+    # The CMake package each aqt module installs, to tell whether it is there.
+    _MODULE_PACKAGES: dict[str, str] = {
+        "qtpdf": "Qt6Pdf",
     }
 
     def __init__(self, shell: Shell, config: ProjectConfig,
@@ -69,7 +74,7 @@ class AqtProvider(ToolProvider):
 
     def _ensure_host_qt(self) -> Path:
         target_dir = self.config.qt_host_dir
-        if self._looks_installed(target_dir):
+        if self._looks_installed(target_dir, "desktop"):
             return target_dir
 
         print(f"Installing host Qt {ANDROID_QT_VERSION} "
@@ -81,7 +86,7 @@ class AqtProvider(ToolProvider):
 
     def _ensure_android_qt(self, abi: str) -> Path:
         target_dir = self.config.qt_android_dir_for(abi)
-        if self._looks_installed(target_dir):
+        if self._looks_installed(target_dir, "android"):
             return target_dir
 
         arch_token = aqt_arch_for_abi(abi)
@@ -108,6 +113,15 @@ class AqtProvider(ToolProvider):
             cmd.extend(["--modules", *modules])
         self.shell.run(cmd)
 
-    def _looks_installed(self, qt_prefix: Path) -> bool:
-        # Presence of Qt6Config.cmake is the cheapest "Qt is installed here" probe.
-        return (qt_prefix / "lib" / "cmake" / "Qt6" / "Qt6Config.cmake").exists()
+    def _looks_installed(self, qt_prefix: Path, target: str) -> bool:
+        # Qt6Config.cmake is the cheapest "Qt is installed here" probe, but a
+        # prefix installed before a module joined _MODULES_BY_TARGET has the
+        # base without it — so each extra module's own config is checked too,
+        # and a missing one sends aqt back to add it (it installs over the
+        # existing prefix).
+        cmake_dir = qt_prefix / "lib" / "cmake"
+        if not (cmake_dir / "Qt6" / "Qt6Config.cmake").exists():
+            return False
+        return all((cmake_dir / package / f"{package}Config.cmake").exists()
+                   for package in (self._MODULE_PACKAGES[module]
+                                   for module in self._MODULES_BY_TARGET.get(target, [])))

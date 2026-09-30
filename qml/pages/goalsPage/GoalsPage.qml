@@ -16,8 +16,6 @@ Page {
     Component.onCompleted: GoalsController.refresh()
 
     function _toggleForm(): void {
-        if (!root._formOpen)
-            form.reset();
         root._formOpen = !root._formOpen;
         if (root._formOpen)
             scroll.contentY = 0;
@@ -34,7 +32,8 @@ Page {
 
     function _askDelete(goalId: var): void {
         root._pendingDeleteId = goalId;
-        deleteDialog.open();
+        deleteLoader.active = true;
+        (deleteLoader.item as ConfirmDialog).open();
     }
 
     component SectionCaption: Text {
@@ -135,21 +134,32 @@ Page {
                 width: scroll.width - (2 * root._sidePadding)
                 spacing: Geometry.spacing.md
 
-                NewGoalForm {
-                    id: form
+                // The form (with its calendar sheet) and the empty state are
+                // built only while shown; a fresh form each time also means it
+                // opens blank without a reset.
+                Loader {
+                    id: formLoader
                     Layout.fillWidth: true
                     Layout.topMargin: Geometry.spacing.xs
-                    visible: root._formOpen
-                    onSubmitted: (metric, period, repeatEvery, target, title, startIso, endIso, occurrences) => root._create(metric, period, repeatEvery, target, title, startIso, endIso, occurrences)
+                    active: root._formOpen
+                    visible: formLoader.active
+
+                    sourceComponent: NewGoalForm {
+                        onSubmitted: (metric, period, repeatEvery, target, title, startIso, endIso, occurrences) => root._create(metric, period, repeatEvery, target, title, startIso, endIso, occurrences)
+                    }
                 }
 
-                GoalsEmptyState {
-                    id: emptyState
+                Loader {
+                    id: emptyLoader
                     Layout.fillWidth: true
                     Layout.topMargin: Geometry.spacing.xs
-                    visible: !root._formOpen && root._goals.activeCount === 0
-                    onPresetPicked: (metric, period, target) => root._create(metric, period, 1, target, "", "", "", 0)
-                    onCustomRequested: root._toggleForm()
+                    active: !root._formOpen && root._goals.activeCount === 0
+                    visible: emptyLoader.active
+
+                    sourceComponent: GoalsEmptyState {
+                        onPresetPicked: (metric, period, target) => root._create(metric, period, 1, target, "", "", "", 0)
+                        onCustomRequested: root._toggleForm()
+                    }
                 }
 
                 SectionCaption {
@@ -191,11 +201,16 @@ Page {
         }
     }
 
-    ConfirmDialog {
-        id: deleteDialog
-        title: qsTr("Delete this goal?")
-        message: qsTr("Its progress is not lost — books and reading sessions stay in your library.")
-        confirmLabel: qsTr("Delete")
-        onConfirmed: GoalsController.deleteGoal(root._pendingDeleteId)
+    Loader {
+        id: deleteLoader
+        anchors.fill: parent
+        active: false
+
+        sourceComponent: ConfirmDialog {
+            title: qsTr("Delete this goal?")
+            message: qsTr("Its progress is not lost — books and reading sessions stay in your library.")
+            confirmLabel: qsTr("Delete")
+            onConfirmed: GoalsController.deleteGoal(root._pendingDeleteId)
+        }
     }
 }

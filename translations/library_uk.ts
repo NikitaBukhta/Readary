@@ -696,6 +696,914 @@
     <name>CategoryRow</name>
 </context>
 <context>
+    <name>ChallengeCard</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="40"/>
+        <source>Secret challenge</source>
+        <translation>Секретний челендж</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="46"/>
+        <source>Keep reading to reveal it</source>
+        <translation>Читайте далі, щоб відкрити його</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="54"/>
+        <source>Completed %1</source>
+        <translation>Виконано %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="54"/>
+        <source>Completed</source>
+        <translation>Виконано</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="56"/>
+        <source>Time is up</source>
+        <translation>Час вийшов</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="58"/>
+        <source>Last day</source>
+        <translation>Останній день</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="60"/>
+        <source>%n day(s) left</source>
+        <translation>
+            <numerusform>залишився %n день</numerusform>
+            <numerusform>залишилось %n дні</numerusform>
+            <numerusform>залишилось %n днів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="165"/>
+        <source>NEW</source>
+        <translation>НОВЕ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeCard.qml" line="223"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengeCatalog</name>
+</context>
+<context>
+    <name>ChallengeCatalogTest</name>
+</context>
+<context>
+    <name>ChallengeDTO</name>
+</context>
+<context>
+    <name>ChallengeDetailSheet</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="49"/>
+        <source>Secret challenge</source>
+        <translation>Секретний челендж</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="56"/>
+        <source>This one stays a surprise until you earn it. Keep reading — you will know it when it happens.</source>
+        <translation>Цей челендж залишається сюрпризом, доки ви його не отримаєте. Читайте далі — ви зрозумієте, коли це станеться.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="65"/>
+        <source>Counting since %1</source>
+        <translation>Рахується з %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="67"/>
+        <source>no deadline</source>
+        <translation>без терміну</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="69"/>
+        <source>ended %1</source>
+        <translation>завершився %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="70"/>
+        <source>until %1</source>
+        <translation>до %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="178"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="236"/>
+        <source>Tiers</source>
+        <translation>Щаблі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="236"/>
+        <source>Reward</source>
+        <translation>Нагорода</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="300"/>
+        <source>Reached %1</source>
+        <translation>Отримано %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="300"/>
+        <source>Reached</source>
+        <translation>Отримано</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="300"/>
+        <source>Next up · %1 to go</source>
+        <translation>Наступний · залишилось %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="309"/>
+        <source>+%1 XP</source>
+        <translation>+%1 XP</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="338"/>
+        <source>Unpin</source>
+        <translation>Відкріпити</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="338"/>
+        <source>Pin to top</source>
+        <translation>Закріпити вгорі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="345"/>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeDetailSheet.qml" line="354"/>
+        <source>Delete challenge</source>
+        <translation>Видалити челендж</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengeEvaluator</name>
+</context>
+<context>
+    <name>ChallengeEvaluatorTest</name>
+</context>
+<context>
+    <name>ChallengeFilterProxyModel</name>
+</context>
+<context>
+    <name>ChallengeLevelCard</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="58"/>
+        <source>LEVEL</source>
+        <translation>РІВЕНЬ</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="86"/>
+        <source>%1 XP · %2 to level %3</source>
+        <translation>%1 XP · %2 до рівня %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="119"/>
+        <source>%1/%2</source>
+        <translation>%1/%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="120"/>
+        <source>Tiers</source>
+        <translation>Щаблі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="129"/>
+        <source>Completed</source>
+        <translation>Виконано</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengeLevelCard.qml" line="139"/>
+        <source>Day streak</source>
+        <translation>Днів поспіль</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengeListModel</name>
+</context>
+<context>
+    <name>ChallengeListModelTest</name>
+</context>
+<context>
+    <name>ChallengeProgressDTO</name>
+</context>
+<context>
+    <name>ChallengeProgressObject</name>
+</context>
+<context>
+    <name>ChallengeTable</name>
+</context>
+<context>
+    <name>ChallengeTableTest</name>
+</context>
+<context>
+    <name>ChallengeText</name>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="14"/>
+        <location filename="../qml/utils/ChallengeText.qml" line="240"/>
+        <source>Bookworm</source>
+        <translation>Книжковий хробак</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="16"/>
+        <source>Page by page</source>
+        <translation>Сторінка за сторінкою</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="18"/>
+        <source>Time well spent</source>
+        <translation>Час із користю</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="20"/>
+        <source>Collector</source>
+        <translation>Колекціонер</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="22"/>
+        <source>Dreamer</source>
+        <translation>Мрійник</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="24"/>
+        <source>On fire</source>
+        <translation>На хвилі</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="26"/>
+        <source>Early bird</source>
+        <translation>Рання пташка</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="28"/>
+        <source>Night owl</source>
+        <translation>Нічна сова</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="30"/>
+        <source>Weekend reader</source>
+        <translation>Читач вихідного дня</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="32"/>
+        <source>Every day of the week</source>
+        <translation>Кожен день тижня</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="34"/>
+        <source>All year round</source>
+        <translation>Цілий рік</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="36"/>
+        <source>Genre tourist</source>
+        <translation>Жанровий турист</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="38"/>
+        <source>Author explorer</source>
+        <translation>Дослідник авторів</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="40"/>
+        <source>Loyal fan</source>
+        <translation>Відданий фанат</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="42"/>
+        <source>Polyglot</source>
+        <translation>Поліглот</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="44"/>
+        <source>Time traveller</source>
+        <translation>Мандрівник у часі</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="46"/>
+        <source>Fresh ink</source>
+        <translation>Свіже чорнило</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="48"/>
+        <source>Sprint</source>
+        <translation>Спринт</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="50"/>
+        <source>Book marathon</source>
+        <translation>Книжковий марафон</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="52"/>
+        <source>Year of books</source>
+        <translation>Рік книжок</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="54"/>
+        <source>Heavyweight</source>
+        <translation>Важковаговик</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="56"/>
+        <source>The brick</source>
+        <translation>Цеглина</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="58"/>
+        <source>Short and sweet</source>
+        <translation>Коротко і ясно</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="60"/>
+        <source>Deep dive</source>
+        <translation>Занурення</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="62"/>
+        <source>Zen reader</source>
+        <translation>Дзен-читач</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="64"/>
+        <source>Big day</source>
+        <translation>Великий день</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="66"/>
+        <source>In one sitting</source>
+        <translation>На одному подиху</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="68"/>
+        <source>Critic</source>
+        <translation>Критик</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="70"/>
+        <source>Perfect ten</source>
+        <translation>Ідеальна десятка</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="72"/>
+        <source>Welcome back</source>
+        <translation>З поверненням</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="74"/>
+        <source>New Year's reader</source>
+        <translation>Новорічний читач</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="76"/>
+        <source>Past midnight</source>
+        <translation>Після півночі</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="85"/>
+        <source>a week</source>
+        <translation>тиждень</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="87"/>
+        <source>3 months</source>
+        <translation>3 місяці</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="89"/>
+        <source>a year</source>
+        <translation>рік</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="91"/>
+        <source>%n day(s)</source>
+        <translation>
+            <numerusform>%n день</numerusform>
+            <numerusform>%n дні</numerusform>
+            <numerusform>%n днів</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="98"/>
+        <source>Finish %n book(s)</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку</numerusform>
+            <numerusform>Прочитайте %n книжки</numerusform>
+            <numerusform>Прочитайте %n книжок</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="100"/>
+        <source>Read %n page(s)</source>
+        <translation>
+            <numerusform>Прочитайте %n сторінку</numerusform>
+            <numerusform>Прочитайте %n сторінки</numerusform>
+            <numerusform>Прочитайте %n сторінок</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="102"/>
+        <source>Read for %1 in total</source>
+        <translation>Читайте загалом %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="104"/>
+        <source>Read books of %n different genre(s)</source>
+        <translation>
+            <numerusform>Прочитайте книжки %n жанру</numerusform>
+            <numerusform>Прочитайте книжки %n різних жанрів</numerusform>
+            <numerusform>Прочитайте книжки %n різних жанрів</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="106"/>
+        <source>Read books by %n different author(s)</source>
+        <translation>
+            <numerusform>Прочитайте книжки %n автора</numerusform>
+            <numerusform>Прочитайте книжки %n різних авторів</numerusform>
+            <numerusform>Прочитайте книжки %n різних авторів</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="108"/>
+        <source>Read %n day(s) in a row</source>
+        <translation>
+            <numerusform>Читайте %n день поспіль</numerusform>
+            <numerusform>Читайте %n дні поспіль</numerusform>
+            <numerusform>Читайте %n днів поспіль</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="110"/>
+        <source>Count it yourself: %n step(s)</source>
+        <translation>
+            <numerusform>Рахуйте самі: %n крок</numerusform>
+            <numerusform>Рахуйте самі: %n кроки</numerusform>
+            <numerusform>Рахуйте самі: %n кроків</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="112"/>
+        <source>Finish %n book(s) in «%1»</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку у жанрі «%1»</numerusform>
+            <numerusform>Прочитайте %n книжки у жанрі «%1»</numerusform>
+            <numerusform>Прочитайте %n книжок у жанрі «%1»</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="114"/>
+        <source>Finish %n book(s) by %1</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку автора %1</numerusform>
+            <numerusform>Прочитайте %n книжки автора %1</numerusform>
+            <numerusform>Прочитайте %n книжок автора %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="116"/>
+        <source>Finish %n book(s) by one author</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку одного автора</numerusform>
+            <numerusform>Прочитайте %n книжки одного автора</numerusform>
+            <numerusform>Прочитайте %n книжок одного автора</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="118"/>
+        <source>Finish books in %n language(s)</source>
+        <translation>
+            <numerusform>Прочитайте книжки %n мовою</numerusform>
+            <numerusform>Прочитайте книжки %n мовами</numerusform>
+            <numerusform>Прочитайте книжки %n мовами</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="120"/>
+        <source>Read in the morning %n day(s) in a row</source>
+        <translation>
+            <numerusform>Читайте %n день поспіль уранці</numerusform>
+            <numerusform>Читайте %n дні поспіль уранці</numerusform>
+            <numerusform>Читайте %n днів поспіль уранці</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="122"/>
+        <source>Read late at night %n time(s)</source>
+        <translation>
+            <numerusform>Почитайте пізно вночі %n раз</numerusform>
+            <numerusform>Почитайте пізно вночі %n рази</numerusform>
+            <numerusform>Почитайте пізно вночі %n разів</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="124"/>
+        <source>Read on %n weekend day(s)</source>
+        <translation>
+            <numerusform>Читайте у %n вихідний день</numerusform>
+            <numerusform>Читайте у %n вихідні дні</numerusform>
+            <numerusform>Читайте у %n вихідних днів</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="126"/>
+        <source>Read on each of the 7 days of the week</source>
+        <translation>Почитайте в кожен із 7 днів тижня</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="128"/>
+        <source>Read in each of the 12 months</source>
+        <translation>Почитайте в кожному з 12 місяців</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="130"/>
+        <source>Finish %n book(s) within %1</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку за %1</numerusform>
+            <numerusform>Прочитайте %n книжки за %1</numerusform>
+            <numerusform>Прочитайте %n книжок за %1</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="132"/>
+        <source>Finish %n book(s) of %1+ pages</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку від %1 сторінок</numerusform>
+            <numerusform>Прочитайте %n книжки від %1 сторінок</numerusform>
+            <numerusform>Прочитайте %n книжок від %1 сторінок</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="134"/>
+        <source>Finish %n book(s) under %1 pages</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку коротші за %1 сторінок</numerusform>
+            <numerusform>Прочитайте %n книжки коротші за %1 сторінок</numerusform>
+            <numerusform>Прочитайте %n книжок коротші за %1 сторінок</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="136"/>
+        <source>Read %n page(s) in one session</source>
+        <translation>
+            <numerusform>Прочитайте %n сторінку за один сеанс</numerusform>
+            <numerusform>Прочитайте %n сторінки за один сеанс</numerusform>
+            <numerusform>Прочитайте %n сторінок за один сеанс</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="138"/>
+        <source>Read for %1 in one session</source>
+        <translation>Читайте %1 за один сеанс</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="140"/>
+        <source>Read %n page(s) in a single day</source>
+        <translation>
+            <numerusform>Прочитайте %n сторінку за один день</numerusform>
+            <numerusform>Прочитайте %n сторінки за один день</numerusform>
+            <numerusform>Прочитайте %n сторінок за один день</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="142"/>
+        <source>Finish %n book(s) published before %1</source>
+        <translation>
+            <numerusform>Прочитайте %n книжку, видану до %1 року</numerusform>
+            <numerusform>Прочитайте %n книжки, видані до %1 року</numerusform>
+            <numerusform>Прочитайте %n книжок, виданих до %1 року</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="144"/>
+        <source>Finish %n book(s) published this year or last</source>
+        <translation>
+            <numerusform>Прочитайте %n новинку цього або минулого року</numerusform>
+            <numerusform>Прочитайте %n новинки цього або минулого року</numerusform>
+            <numerusform>Прочитайте %n новинок цього або минулого року</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="147"/>
+        <source>Give a book a perfect 10</source>
+        <translation>Поставте книжці 10 з 10</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="148"/>
+        <source>Rate %n book(s)</source>
+        <translation>
+            <numerusform>Оцініть %n книжку</numerusform>
+            <numerusform>Оцініть %n книжки</numerusform>
+            <numerusform>Оцініть %n книжок</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="150"/>
+        <source>Add %n book(s) to your library</source>
+        <translation>
+            <numerusform>Додайте до бібліотеки %n книжку</numerusform>
+            <numerusform>Додайте до бібліотеки %n книжки</numerusform>
+            <numerusform>Додайте до бібліотеки %n книжок</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="152"/>
+        <source>Put %n book(s) on your wish list</source>
+        <translation>
+            <numerusform>Додайте %n книжку до «Хочу купити»</numerusform>
+            <numerusform>Додайте %n книжки до «Хочу купити»</numerusform>
+            <numerusform>Додайте %n книжок до «Хочу купити»</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="154"/>
+        <source>Come back to reading after a break of %n day(s)</source>
+        <translation>
+            <numerusform>Поверніться до читання після перерви в %n день</numerusform>
+            <numerusform>Поверніться до читання після перерви в %n дні</numerusform>
+            <numerusform>Поверніться до читання після перерви в %n днів</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/utils/ChallengeText.qml" line="156"/>
+        <source>Start and finish %n book(s) on the same day</source>
+        <translation>
+            <numerusform>Почніть і дочитайте %n книжку за один день</numerusform>
+            <numerusform>Почніть і дочитайте %n книжки за один день</numerusform>
+            <numerusform>Почніть і дочитайте %n книжок за один день</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="158"/>
+        <source>Read on New Year's Day</source>
+        <translation>Почитайте 1 січня</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="160"/>
+        <source>Keep reading past midnight</source>
+        <translation>Зачитайтеся після півночі</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="175"/>
+        <source>A book counts once you mark it finished. Its date is the last reading session you logged for it.</source>
+        <translation>Книжка зараховується, коли ви позначаєте її прочитаною. Її дата — останній записаний для неї сеанс читання.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="180"/>
+        <source>Only finished books count, each genre, author or language once.</source>
+        <translation>Враховуються лише прочитані книжки — кожен жанр, автор чи мова один раз.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="182"/>
+        <source>Your busiest stretch counts — any run of days, not a calendar month or year.</source>
+        <translation>Зараховується найнасиченіший відрізок — будь-які дні поспіль, а не календарний місяць чи рік.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="185"/>
+        <source>A day counts when you log at least one reading session on it. Your longest run counts, even if it is over.</source>
+        <translation>День зараховується, якщо в ньому є хоча б один сеанс читання. Враховується найдовша серія, навіть якщо вона вже перервалася.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="187"/>
+        <source>Night is from 22:00 to 04:00, by the time a session starts.</source>
+        <translation>Ніч — з 22:00 до 04:00, за часом початку сеансу.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="189"/>
+        <source>Counts a reading session that ends on a later day than it began.</source>
+        <translation>Зараховується сеанс читання, що завершився наступного дня після початку.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="195"/>
+        <source>Measured from the reading sessions you log with the timer or by hand.</source>
+        <translation>Рахується за сеансами читання, записаними таймером або вручну.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="199"/>
+        <source>Counts what is in your library right now.</source>
+        <translation>Рахується за тим, що зараз є у вашій бібліотеці.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="201"/>
+        <source>Readary cannot see this one — tap + and − to count it yourself.</source>
+        <translation>Readary цього не бачить — позначайте прогрес кнопками + і −.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="203"/>
+        <source>Measured from your reading sessions.</source>
+        <translation>Рахується за вашими сеансами читання.</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="210"/>
+        <source>Milestones</source>
+        <translation>Віхи</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="212"/>
+        <source>Habits</source>
+        <translation>Звички</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="214"/>
+        <source>Explorer</source>
+        <translation>Дослідник</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="216"/>
+        <source>Feats</source>
+        <translation>Звершення</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="218"/>
+        <source>Secret</source>
+        <translation>Секретні</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="220"/>
+        <source>My challenges</source>
+        <translation>Мої челенджі</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="222"/>
+        <source>All</source>
+        <translation>Усі</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="232"/>
+        <source>Living legend</source>
+        <translation>Жива легенда</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="234"/>
+        <source>Sage</source>
+        <translation>Мудрець</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="236"/>
+        <source>Scholar</source>
+        <translation>Ерудит</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="238"/>
+        <source>Page master</source>
+        <translation>Майстер сторінок</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="242"/>
+        <source>Book lover</source>
+        <translation>Книголюб</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="243"/>
+        <source>Novice reader</source>
+        <translation>Читач-початківець</translation>
+    </message>
+    <message>
+        <location filename="../qml/utils/ChallengeText.qml" line="248"/>
+        <source>%1m</source>
+        <translation>%1 хв</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengesController</name>
+</context>
+<context>
+    <name>ChallengesControllerTest</name>
+</context>
+<context>
+    <name>ChallengesEmptyState</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="18"/>
+        <source>Finish a series</source>
+        <translation>Дочитати серію</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="26"/>
+        <source>A thousand pages</source>
+        <translation>Тисяча сторінок</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="34"/>
+        <source>A week without a break</source>
+        <translation>Тиждень без перерви</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="42"/>
+        <source>New voices</source>
+        <translation>Нові голоси</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="52"/>
+        <source>A season of %1</source>
+        <translation>Сезон «%1»</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="77"/>
+        <source>Your own challenges</source>
+        <translation>Власні челенджі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="87"/>
+        <source>Set yourself a quest — a genre, an author, a streak or anything you count by hand. Each one completed is worth %1 XP. Start from one of these:</source>
+        <translation>Поставте собі завдання — жанр, автор, серія днів або будь-що, що ви рахуєте самі. Кожен виконаний челендж приносить %1 XP. Почніть з одного з цих:</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesEmptyState.qml" line="120"/>
+        <source>Create from scratch</source>
+        <translation>Створити з нуля</translation>
+    </message>
+</context>
+<context>
+    <name>ChallengesPage</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="36"/>
+        <source>Challenge accepted!</source>
+        <translation>Виклик прийнято!</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="38"/>
+        <source>Could not create the challenge</source>
+        <translation>Не вдалося створити челендж</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="105"/>
+        <source>Challenges</source>
+        <translation>Челенджі</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="195"/>
+        <source>%n new achievement(s) unlocked!</source>
+        <translation>
+            <numerusform>Відкрито %n нове досягнення!</numerusform>
+            <numerusform>Відкрито %n нові досягнення!</numerusform>
+            <numerusform>Відкрито %n нових досягнень!</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="205"/>
+        <source>Got it</source>
+        <translation>Зрозуміло</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="220"/>
+        <source>All</source>
+        <translation>Усі</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="224"/>
+        <source>Built-in</source>
+        <translation>Вбудовані</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <source>Mine · %1</source>
+        <translation>Мої · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <source>Mine</source>
+        <translation>Мої</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="277"/>
+        <source>In progress · %1</source>
+        <translation>У процесі · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="292"/>
+        <source>Completed · %1</source>
+        <translation>Виконані · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="307"/>
+        <source>Time is up · %1</source>
+        <translation>Час вийшов · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="335"/>
+        <source>Delete this challenge?</source>
+        <translation>Видалити цей челендж?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="336"/>
+        <source>Its progress goes with it. Your books and reading sessions stay in the library.</source>
+        <translation>Його прогрес видалиться разом із ним. Книжки та сеанси читання залишаться в бібліотеці.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="337"/>
+        <source>Delete</source>
+        <translation>Видалити</translation>
+    </message>
+</context>
+<context>
     <name>CharacterDTO</name>
 </context>
 <context>
@@ -1445,6 +2353,25 @@
 </context>
 <context>
     <name>Main</name>
+    <message>
+        <location filename="../qml/Main.qml" line="25"/>
+        <source>Achievement unlocked: %1</source>
+        <translation>Досягнення відкрито: %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/Main.qml" line="27"/>
+        <source>Achievement unlocked: %1 and %n more</source>
+        <translation>
+            <numerusform>Досягнення відкрито: %1 і ще %n</numerusform>
+            <numerusform>Досягнення відкрито: %1 і ще %n</numerusform>
+            <numerusform>Досягнення відкрито: %1 і ще %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="78"/>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
@@ -1487,6 +2414,185 @@
 </context>
 <context>
     <name>NavigationControllerTest</name>
+</context>
+<context>
+    <name>NewChallengeForm</name>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="87"/>
+        <source>How many pages...</source>
+        <translation>Скільки сторінок...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="89"/>
+        <source>How many minutes...</source>
+        <translation>Скільки хвилин...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="91"/>
+        <source>How many days in a row...</source>
+        <translation>Скільки днів поспіль...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="93"/>
+        <source>How many genres...</source>
+        <translation>Скільки жанрів...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="95"/>
+        <source>How many authors...</source>
+        <translation>Скільки авторів...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="97"/>
+        <source>How many steps...</source>
+        <translation>Скільки кроків...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="99"/>
+        <source>How many books...</source>
+        <translation>Скільки книжок...</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="108"/>
+        <source>by %1</source>
+        <translation>до %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="110"/>
+        <source>no deadline</source>
+        <translation>без терміну</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="117"/>
+        <source>You count this one yourself with + and −.</source>
+        <translation>Цей челендж ви позначаєте самі кнопками + і −.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="123"/>
+        <source>Counts from today on. A finished book is dated by its last logged reading session, so log at least one with the timer or by hand.</source>
+        <translation>Рахується від сьогодні. Прочитану книжку датовано останнім записаним для неї сеансом — запишіть хоча б один таймером або вручну.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="125"/>
+        <source>Counts your reading from today on.</source>
+        <translation>Рахується читання починаючи з сьогодні.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="148"/>
+        <source>New challenge</source>
+        <translation>Новий челендж</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="195"/>
+        <source>Name it, e.g. Summer of fantasy</source>
+        <translation>Назва, наприклад «Літо фентезі»</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="202"/>
+        <source>What counts</source>
+        <translation>Що рахуємо</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="215"/>
+        <source>Books</source>
+        <translation>Книжки</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="219"/>
+        <source>Pages</source>
+        <translation>Сторінки</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="223"/>
+        <source>Time</source>
+        <translation>Час</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="227"/>
+        <source>A genre</source>
+        <translation>Жанр</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="231"/>
+        <source>An author</source>
+        <translation>Автор</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="235"/>
+        <source>Genre variety</source>
+        <translation>Різні жанри</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="239"/>
+        <source>Author variety</source>
+        <translation>Різні автори</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="243"/>
+        <source>Streak</source>
+        <translation>Серія днів</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="247"/>
+        <source>By hand</source>
+        <translation>Вручну</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="267"/>
+        <source>Which genre?</source>
+        <translation>Який жанр?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="267"/>
+        <source>Which author?</source>
+        <translation>Який автор?</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="303"/>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="386"/>
+        <source>Deadline</source>
+        <translation>Термін</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="316"/>
+        <source>None</source>
+        <translation>Немає</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="320"/>
+        <source>A week</source>
+        <translation>Тиждень</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="324"/>
+        <source>A month</source>
+        <translation>Місяць</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="328"/>
+        <source>3 months</source>
+        <translation>3 місяці</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="332"/>
+        <source>Pick a date</source>
+        <translation>Вибрати дату</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="352"/>
+        <source>A note for yourself (optional)</source>
+        <translation>Нотатка для себе (необов'язково)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="377"/>
+        <source>Create challenge</source>
+        <translation>Створити челендж</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/NewChallengeForm.qml" line="394"/>
+        <source>Pick a day from today on</source>
+        <translation>Виберіть сьогоднішній або пізніший день</translation>
+    </message>
 </context>
 <context>
     <name>NewGoalForm</name>
@@ -2207,6 +3313,9 @@
     <name>SectionHeader</name>
 </context>
 <context>
+    <name>SegmentTabs</name>
+</context>
+<context>
     <name>SettingsController</name>
 </context>
 <context>
@@ -2346,6 +3455,9 @@
     <name>readary::controllers::BookStatisticsController</name>
 </context>
 <context>
+    <name>readary::controllers::ChallengesController</name>
+</context>
+<context>
     <name>readary::controllers::GlobalBookSearchController</name>
 </context>
 <context>
@@ -2391,6 +3503,12 @@
     <name>readary::models::BookSortFilterProxyModel</name>
 </context>
 <context>
+    <name>readary::models::ChallengeFilterProxyModel</name>
+</context>
+<context>
+    <name>readary::models::ChallengeListModel</name>
+</context>
+<context>
     <name>readary::models::FontModel</name>
 </context>
 <context>
@@ -2427,6 +3545,12 @@
     <name>readary::services::BookTable</name>
 </context>
 <context>
+    <name>readary::services::ChallengeCatalog</name>
+</context>
+<context>
+    <name>readary::services::ChallengeTable</name>
+</context>
+<context>
     <name>readary::services::EmojiResolver</name>
 </context>
 <context>
@@ -2443,6 +3567,9 @@
 </context>
 <context>
     <name>readary::services::PdfSource</name>
+</context>
+<context>
+    <name>readary::services::ReadingHistory</name>
 </context>
 <context>
     <name>readary::services::ReadingPhase</name>

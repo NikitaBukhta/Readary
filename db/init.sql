@@ -112,6 +112,37 @@ INSERT OR IGNORE INTO goals (id, metric, period, repeat_every, target, title, st
 FROM reading_goals;
 DROP TABLE reading_goals;
 
+-- User-made challenges. The built-in ones live in code (ChallengeCatalog) and
+-- are measured from the journal, so they have no rows here.
+--   metric: 0 = BooksFinished, 1 = PagesRead, 2 = MinutesRead, 3 = DistinctGenres,
+--           4 = DistinctAuthors, 5 = ReadingStreak, 6 = Manual (counted by hand in `progress`),
+--           7 = GenreBooks / 8 = AuthorBooks (finished books whose genre / author is `filter`)
+--   Progress counts from starts_on through ends_on (both inclusive); no ends_on means no deadline.
+CREATE TABLE IF NOT EXISTS challenges (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  title       TEXT    NOT NULL CHECK (length(trim(title)) > 0),
+  description TEXT    DEFAULT NULL,
+  icon        TEXT    DEFAULT NULL,
+  metric      INTEGER NOT NULL CHECK (metric BETWEEN 0 AND 8),
+  target      INTEGER NOT NULL CHECK (target > 0),
+  filter      TEXT    DEFAULT NULL,
+  starts_on   TEXT    NOT NULL,
+  ends_on     TEXT    DEFAULT NULL,
+  progress    INTEGER NOT NULL DEFAULT 0 CHECK (progress >= 0),
+  created_at  TEXT    NOT NULL,
+  CHECK (ends_on IS NULL OR ends_on >= starts_on),
+  CHECK (metric NOT IN (7, 8) OR (filter IS NOT NULL AND length(trim(filter)) > 0))
+);
+
+-- Per-challenge reader state, keyed by the catalog key ("streak") or
+-- "custom:<id>" for a user-made one. seen_tiers is how many tiers the reader
+-- has already been shown as unlocked; more achieved than that reads as new.
+CREATE TABLE IF NOT EXISTS challenge_state (
+  key        TEXT    PRIMARY KEY,
+  pinned     INTEGER NOT NULL DEFAULT 0 CHECK (pinned IN (0, 1)),
+  seen_tiers INTEGER NOT NULL DEFAULT 0 CHECK (seen_tiers >= 0)
+);
+
 -- Repair for databases written while the foreign_keys pragma was still a no-op:
 -- deleting a book left its child rows behind, and a local key handed out again
 -- by BookTable::nextLocalKey() would inherit them. Enforcement is not

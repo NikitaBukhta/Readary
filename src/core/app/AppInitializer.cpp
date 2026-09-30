@@ -7,6 +7,7 @@
 #include "controllers/BookController.hpp"
 #include "controllers/BookFilterController.hpp"
 #include "controllers/BookStatisticsController.hpp"
+#include "controllers/ChallengesController.hpp"
 #include "controllers/GlobalBookSearchController.hpp"
 #include "controllers/GoalsController.hpp"
 #include "controllers/NavigationController.hpp"
@@ -20,6 +21,7 @@
 #include "models/settings/LanguageModel.hpp"
 #include "services/storage/BookFileStore.hpp"
 #include "services/storage/BookTable.hpp"
+#include "services/storage/ChallengeTable.hpp"
 #include "services/storage/GoalTable.hpp"
 
 #include <QCoreApplication>
@@ -70,6 +72,7 @@ void AppInitializer::initDatabase() {
   _bookTable = std::make_shared<services::BookTable>(_db);
   _bookFileStore = std::make_shared<services::BookFileStore>(AppEnvironment::bookFilesPath());
   _goalTable = std::make_shared<services::GoalTable>(_db);
+  _challengeTable = std::make_shared<services::ChallengeTable>(_db);
 
   qCInfo(lcInit) << "Database layer ready";
 }
@@ -134,6 +137,16 @@ void AppInitializer::initModels() {
   connect(_bookController, &controllers::BookController::readingJournalChanged, _goalsController,
           &controllers::GoalsController::refresh);
 
+  // Challenges init
+  _challengesController = new controllers::ChallengesController{_challengeTable, _bookTable, this};
+  connect(_bookListModel, &models::BookListModel::modelReset, _challengesController,
+          &controllers::ChallengesController::refresh);
+  // Measured once up front, so a tier reached by the very first finished book
+  // or session of this run is announced rather than taken as the baseline.
+  _challengesController->refresh();
+  connect(_bookController, &controllers::BookController::readingJournalChanged, _challengesController,
+          &controllers::ChallengesController::refresh);
+
   // Settings init
   _settingsController = new controllers::SettingsController{this};
   _settingsController->languageModel()->applyCurrent();
@@ -156,6 +169,7 @@ void AppInitializer::registerQmlTypes() {
   controllers::ProfileController::setInstance(_profileController);
   controllers::ReadingStatisticsController::setInstance(_readingStatisticsController);
   controllers::GoalsController::setInstance(_goalsController);
+  controllers::ChallengesController::setInstance(_challengesController);
 
   QObject::connect(
       _engine.get(), &QQmlApplicationEngine::objectCreationFailed, &_app, []() { QCoreApplication::exit(-1); },
