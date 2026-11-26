@@ -1,5 +1,6 @@
 #include "core/app/AppEnvironment.hpp"
 #include "core/app/AppInitializer.hpp"
+#include "core/app/GraphicsBackend.hpp"
 
 #include <QGuiApplication>
 #include <QLoggingCategory>
@@ -31,6 +32,8 @@ int main(int argc, char *argv[]) {
 #else
   QLoggingCategory::setFilterRules(u"readary.*.debug=true"_s);
 #endif
+
+  readary::core::GraphicsBackend::select();
 
   readary::core::AppInitializer initializer(app);
   return initializer.run();

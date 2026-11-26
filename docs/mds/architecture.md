@@ -64,6 +64,19 @@ setOrganizationDomain / setApplicationName` *before* constructing
 for cross-launch reading-timer persistence) to a stable per-user location
 regardless of the binary name or build kind.
 
+It then calls [`GraphicsBackend::select()`](../../src/core/app/GraphicsBackend.hpp)
+before any window exists. Hardware acceleration is always on: the platform's
+GPU backends are probed in order (Windows: Direct3D 11 → OpenGL; Android and
+everything else: OpenGL / GLES) by creating a throwaway hardware device —
+`D3D11CreateDevice`, or a `QOpenGLContext` made current on a
+`QOffscreenSurface` — and the first that works is passed to
+`QQuickWindow::setGraphicsApi`. (`QRhi` would be the obvious probe, but the
+vcpkg Qt ships `rhi/qrhi.h` only among the private headers.) If none works the app
+falls back to Qt Quick's software renderer instead of failing to start. A
+backend forced via `QSG_RHI_BACKEND` / `QT_QUICK_BACKEND` skips the probe.
+The candidate order and fallback live in the pure `pick()` so they are
+unit-tested without a GPU.
+
 ## Source list / search / category list (data flow)
 
 ```
@@ -111,7 +124,8 @@ do **not** add namespace levels.
 src/
   main.cpp
   core/
-    app/       AppEnvironment (paths, file logger), AppInitializer (composition root)
+    app/       AppEnvironment (paths, file logger), AppInitializer (composition root),
+               GraphicsBackend (GPU probe + software fallback)
     db/        DatabaseManager, SqlQueryBuilder
   services/
     dto/       BookDTO, CharacterDTO, ReadingSessionDTO, BookStatisticsDTO, LibraryStatisticsDTO,

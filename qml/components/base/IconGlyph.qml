@@ -12,7 +12,7 @@ Item {
     property int size: Geometry.size.iconMd
     property alias color: label.color
     // Emoji render as Twemoji SVGs, so `color` has no effect unless tinted.
-    property alias tinted: image.layer.enabled
+    property bool tinted: false
 
     readonly property url _emojiUrl: glyph.length > 0 ? EmojiResolver.iconUrl(glyph) : ""
     readonly property url _imageSource: _emojiUrl.toString().length > 0 ? _emojiUrl : root.source
@@ -31,6 +31,7 @@ Item {
         sourceSize.width: root.size
         sourceSize.height: root.size
 
+        layer.enabled: root.tinted && GraphicsInfo.api !== GraphicsInfo.Software
         layer.effect: MultiEffect {
             colorization: 1.0
             colorizationColor: root.color

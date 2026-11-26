@@ -75,7 +75,7 @@ Item {
                         visible: source.toString().length > 0 && status === Image.Ready
                     }
 
-                    layer.enabled: true
+                    layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
                     layer.effect: MultiEffect {
                         maskEnabled: true
                         maskSource: coverMask

@@ -164,6 +164,14 @@ and `shadowBlur` (default `Styles.elevation.cardBlur`). Use
 `Styles.elevation.subtleOffset/Blur` for low cards (`ActionButton`,
 `CharacterRow`), `heroOffset/Blur` for the cover.
 
+**Effects need the GPU.** The software renderer (the fallback when no
+hardware backend works — see `GraphicsBackend` in architecture.md) cannot run
+shaders, and an item whose `layer.effect` is a `MultiEffect` renders *blank*
+there. Every effect layer is therefore gated with
+`layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software`, so shadows,
+masks and icon tinting are simply dropped; `BookBackdrop` shows the genre tint
+instead of the blurred cover. Do the same for any new effect.
+
 ### `PressableSurface : SurfaceCard`
 
 Adds `MouseArea` + `signal clicked` + `readonly property alias pressed:

@@ -76,6 +76,7 @@ endif()
 # executable, not the library — see _APP_SOURCES below.
 file(GLOB_RECURSE LIB_SOURCES CONFIGURE_DEPENDS
     src/core/app/AppEnvironment.cpp src/core/app/AppEnvironment.hpp
+    src/core/app/GraphicsBackend.cpp src/core/app/GraphicsBackend.hpp
     src/core/db/*.cpp src/core/db/*.hpp
     src/services/*.cpp src/services/*.hpp
     src/utils/*.cpp src/utils/*.hpp
@@ -121,6 +122,9 @@ endforeach()
 list(REMOVE_DUPLICATES _LIB_HEADER_DIRS)
 target_include_directories(ReadaryCore PRIVATE ${_LIB_HEADER_DIRS})
 target_link_libraries(ReadaryCore PUBLIC Qt6::Core Qt6::Sql Qt6::Quick Qt6::Svg Qt6::Network)
+if(WIN32)
+    target_link_libraries(ReadaryCore PRIVATE d3d11)
+endif()
 if(TARGET Qt6::Pdf)
     target_link_libraries(ReadaryCore PUBLIC Qt6::Pdf)
     target_compile_definitions(ReadaryCore PUBLIC READARY_HAS_QTPDF)

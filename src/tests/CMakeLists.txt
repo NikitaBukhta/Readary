@@ -14,6 +14,7 @@ function(readary_add_test source)
 endfunction()
 
 readary_add_test(core/app/AppEnvironmentTest.cpp)
+readary_add_test(core/app/GraphicsBackendTest.cpp)
 readary_add_test(core/db/DatabaseManagerTest.cpp)
 readary_add_test(core/db/SqlQueryBuilderTest.cpp)
 

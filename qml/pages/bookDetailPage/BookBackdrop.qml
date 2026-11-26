@@ -9,8 +9,9 @@ Item {
     property url coverSource
     property string genre: ""
 
-    readonly property bool _cover: root.mode === SettingsController.CoverBlur && cover.status === Image.Ready
-    readonly property bool _genre: root.mode === SettingsController.Genre
+    readonly property bool _canBlur: GraphicsInfo.api !== GraphicsInfo.Software
+    readonly property bool _cover: root.mode === SettingsController.CoverBlur && root._canBlur && cover.status === Image.Ready
+    readonly property bool _genre: root.mode === SettingsController.Genre || (root.mode === SettingsController.CoverBlur && !root._canBlur)
 
     visible: root._cover || root._genre
     clip: true
@@ -18,7 +19,7 @@ Item {
     Image {
         id: cover
         anchors.fill: parent
-        source: root.mode === SettingsController.CoverBlur ? root.coverSource : ""
+        source: root.mode === SettingsController.CoverBlur && root._canBlur ? root.coverSource : ""
         fillMode: Image.PreserveAspectCrop
         visible: false
     }

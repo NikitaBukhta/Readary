@@ -19,7 +19,7 @@ Rectangle {
     radius: Geometry.radius.lg
     color: Theme.surface
 
-    layer.enabled: true
+    layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
     layer.effect: MultiEffect {
         shadowEnabled: true
         shadowColor: Theme.shadow
