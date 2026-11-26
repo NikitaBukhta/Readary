@@ -1,20 +1,21 @@
 import QtQuick
+import Library
 
-QtObject {
-    readonly property color background: "#FFFFFF"
-    readonly property color surface: "#FFFFFF"
-    readonly property color surfaceVariant: "#FAFAFC"
-    readonly property color searchBackground: "#F3F4F6"
+PaletteBase {
+    background: "#F0F0F0"
+    surface: "#FFFFFF"
+    surfaceVariant: "#FAFAFC"
+    searchBackground: "#F3F4F6"
 
-    readonly property color textPrimary: "#111218"
-    readonly property color textSecondary: "#6B7280"
-    readonly property color textMuted: "#9CA3AF"
+    textPrimary: "#111218"
+    textSecondary: "#6B7280"
+    textMuted: "#9CA3AF"
 
-    readonly property color primary: "#EC4A7D"
-    readonly property color primarySoft: "#FCE4EC"
-    readonly property color primaryContent: "#FFFFFF"
+    primary: "#EC4A7D"
+    primarySoft: "#FCE4EC"
+    primaryContent: "#FFFFFF"
 
-    readonly property color divider: "#F1F2F4"
-    readonly property color shadow: "#14000000"
-    readonly property color ringTrack: "#FBD4E0"
+    divider: "#E5E7EB"
+    shadow: "#14000000"
+    ringTrack: "#FBD4E0"
 }

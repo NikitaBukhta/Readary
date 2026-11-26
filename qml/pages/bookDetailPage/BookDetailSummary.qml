@@ -19,6 +19,7 @@ ColumnLayout {
     property alias inWishList: wantToBuyAction.active
     property alias hasMenu: header.hasMenu
     property int sidePadding: 0
+    readonly property real heroBottom: header.y + header.height
 
     signal backRequested
     signal menuRequested

@@ -109,7 +109,13 @@
     </message>
 </context>
 <context>
+    <name>BlackPalette</name>
+</context>
+<context>
     <name>BluePalette</name>
+</context>
+<context>
+    <name>BookBackdrop</name>
 </context>
 <context>
     <name>BookCharactersModel</name>
@@ -287,97 +293,98 @@
     </message>
     <message>
         <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="56"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="73"/>
         <source>Could not open the PDF.</source>
         <translation>Не вдалося відкрити PDF.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="183"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="197"/>
         <source>Move to Want to Read?</source>
         <translation>Перемістити до «Хочу прочитати»?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="184"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="198"/>
         <source>You are currently reading this book. Moving it to Want to Read resets your reading progress. Your current progress is saved and can be restored the next time you start reading.</source>
         <translation>Ви зараз читаєте цю книгу. Після перенесення до «Хочу прочитати» прогрес читання скинеться. Поточний прогрес збережеться — його можна буде відновити, коли ви знову почнете читати.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="185"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="199"/>
         <source>Move anyway</source>
         <translation>Все одно перемістити</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="186"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="200"/>
         <source>Keep reading</source>
         <translation>Продовжити читання</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="195"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="209"/>
         <source>Delete this session?</source>
         <translation>Видалити цей сеанс?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="196"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="210"/>
         <source>The entry disappears from your reading history. Your current page stays where it is.</source>
         <translation>Запис зникне з історії читання. Поточна сторінка залишиться незмінною.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="197"/>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="239"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="211"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="253"/>
         <source>Delete</source>
         <translation>Видалити</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="216"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="230"/>
         <source>Choose a PDF</source>
         <translation>Виберіть PDF</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="217"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="231"/>
         <source>PDF documents (*.pdf)</source>
         <translation>Документи PDF (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="226"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="240"/>
         <source>Remove this PDF?</source>
         <translation>Видалити цей PDF?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="227"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="241"/>
         <source>The file is deleted from the app's storage. The book itself, your progress and the cover all stay as they are.</source>
         <translation>Файл буде видалено зі сховища застосунку. Сама книга, прогрес і обкладинка залишаться на місці.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="228"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="242"/>
         <source>Remove</source>
         <translation>Видалити</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="237"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="251"/>
         <source>Delete this book?</source>
         <translation>Видалити цю книгу?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="238"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="252"/>
         <source>The book leaves your library for good, together with its characters, genres, reading history and any PDF you attached. Books you added yourself cannot be found again online.</source>
         <translation>Книга зникне з бібліотеки назавжди — разом із персонажами, жанрами, історією читання та прикріпленим PDF. Книги, додані вручну, потім не вдасться знайти онлайн.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="253"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="267"/>
         <source>Restore previous progress?</source>
         <translation>Відновити попередній прогрес?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="254"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="268"/>
         <source>It looks like you were reading this book before. Restore your saved progress, or start over from the beginning?</source>
         <translation>Схоже, ви вже читали цю книгу. Відновити збережений прогрес чи почати спочатку?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="255"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="269"/>
         <source>Restore</source>
         <translation>Відновити</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="256"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="270"/>
         <source>Start over</source>
         <translation>Почати спочатку</translation>
     </message>
@@ -385,37 +392,37 @@
 <context>
     <name>BookDetailSummary</name>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="41"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="42"/>
         <source>Read again</source>
         <translation>Читати знову</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="43"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="44"/>
         <source>Continue reading</source>
         <translation>Продовжити читання</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="45"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="46"/>
         <source>Start reading</source>
         <translation>Почати читання</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="90"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="91"/>
         <source>Description</source>
         <translation>Опис</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="119"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="120"/>
         <source>Want to read</source>
         <translation>Хочу прочитати</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="128"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="129"/>
         <source>Want to buy</source>
         <translation>Хочу купити</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="137"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="138"/>
         <source>Statistics</source>
         <translation>Статистика</translation>
     </message>
@@ -1524,22 +1531,32 @@
 <context>
     <name>ChallengesPage</name>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="36"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="47"/>
         <source>Challenge accepted!</source>
         <translation>Виклик прийнято!</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="38"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="49"/>
         <source>Could not create the challenge</source>
         <translation>Не вдалося створити челендж</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="105"/>
-        <source>Challenges</source>
-        <translation>Челенджі</translation>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="67"/>
+        <source>Completed · %1</source>
+        <translation>Виконані · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="69"/>
+        <source>Time is up · %1</source>
+        <translation>Час вийшов · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="71"/>
+        <source>In progress · %1</source>
+        <translation>У процесі · %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="195"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="137"/>
         <source>%n new achievement(s) unlocked!</source>
         <translation>
             <numerusform>Відкрито %n нове досягнення!</numerusform>
@@ -1548,57 +1565,47 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="205"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="147"/>
         <source>Got it</source>
         <translation>Зрозуміло</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="220"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="162"/>
         <source>All</source>
         <translation>Усі</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="224"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="166"/>
         <source>Built-in</source>
         <translation>Вбудовані</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="170"/>
         <source>Mine · %1</source>
         <translation>Мої · %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="170"/>
         <source>Mine</source>
         <translation>Мої</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="277"/>
-        <source>In progress · %1</source>
-        <translation>У процесі · %1</translation>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="238"/>
+        <source>Challenges</source>
+        <translation>Челенджі</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="292"/>
-        <source>Completed · %1</source>
-        <translation>Виконані · %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="307"/>
-        <source>Time is up · %1</source>
-        <translation>Час вийшов · %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="335"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="370"/>
         <source>Delete this challenge?</source>
         <translation>Видалити цей челендж?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="336"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="371"/>
         <source>Its progress goes with it. Your books and reading sessions stay in the library.</source>
         <translation>Його прогрес видалиться разом із ним. Книжки та сеанси читання залишаться в бібліотеці.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="337"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="372"/>
         <source>Delete</source>
         <translation>Видалити</translation>
     </message>
@@ -1808,6 +1815,9 @@
 </context>
 <context>
     <name>FontModelTest</name>
+</context>
+<context>
+    <name>ForestPalette</name>
 </context>
 <context>
     <name>FormField</name>
@@ -2248,42 +2258,42 @@
 <context>
     <name>GoalsPage</name>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="29"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="27"/>
         <source>Goal created</source>
         <translation>Мету створено</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="31"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="29"/>
         <source>Could not create the goal</source>
         <translation>Не вдалося створити мету</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="93"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="92"/>
         <source>Goals</source>
         <translation>Цілі</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="158"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="168"/>
         <source>Current goals</source>
         <translation>Поточні цілі</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="173"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="183"/>
         <source>Past goals</source>
         <translation>Минулі цілі</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="196"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="210"/>
         <source>Delete this goal?</source>
         <translation>Видалити цю мету?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="197"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="211"/>
         <source>Its progress is not lost — books and reading sessions stay in your library.</source>
         <translation>Прогрес не зникне — книжки та сесії читання залишаться в бібліотеці.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="198"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="212"/>
         <source>Delete</source>
         <translation>Видалити</translation>
     </message>
@@ -2299,6 +2309,9 @@
 </context>
 <context>
     <name>GoogleTranslatorTest</name>
+</context>
+<context>
+    <name>GreenPalette</name>
 </context>
 <context>
     <name>IBookNetSearchAPI</name>
@@ -2354,12 +2367,12 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="25"/>
+        <location filename="../qml/Main.qml" line="34"/>
         <source>Achievement unlocked: %1</source>
         <translation>Досягнення відкрито: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="27"/>
+        <location filename="../qml/Main.qml" line="36"/>
         <source>Achievement unlocked: %1 and %n more</source>
         <translation>
             <numerusform>Досягнення відкрито: %1 і ще %n</numerusform>
@@ -2368,7 +2381,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="78"/>
+        <location filename="../qml/Main.qml" line="87"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
@@ -2414,6 +2427,9 @@
 </context>
 <context>
     <name>NavigationControllerTest</name>
+</context>
+<context>
+    <name>NavyPalette</name>
 </context>
 <context>
     <name>NewChallengeForm</name>
@@ -2831,6 +2847,9 @@
     <name>PagesBarChart</name>
 </context>
 <context>
+    <name>PaletteBase</name>
+</context>
+<context>
     <name>PdfDocumentInfo</name>
 </context>
 <context>
@@ -2901,6 +2920,9 @@
 </context>
 <context>
     <name>PinkPalette</name>
+</context>
+<context>
+    <name>PlumPalette</name>
 </context>
 <context>
     <name>PressableSurface</name>
@@ -2993,6 +3015,9 @@
 </context>
 <context>
     <name>QmlSingletonWiringTest</name>
+</context>
+<context>
+    <name>RadioMark</name>
 </context>
 <context>
     <name>RangeField</name>
@@ -3324,15 +3349,103 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="41"/>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="15"/>
+        <source>By genre</source>
+        <translation>За жанром</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="16"/>
+        <source>The background is picked automatically</source>
+        <translation>Фон підбирається автоматично</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="20"/>
+        <source>Blurred cover</source>
+        <translation>Розмита обкладинка</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="21"/>
+        <source>A blurred cover as the background</source>
+        <translation>Розмита обкладинка як фон</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="25"/>
+        <source>No background</source>
+        <translation>Без фону</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="26"/>
+        <source>Only the theme's own background</source>
+        <translation>Лише фон самої теми</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="77"/>
         <source>Settings</source>
         <translation>Налаштування</translation>
     </message>
     <message>
-        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="55"/>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="106"/>
+        <source>App theme</source>
+        <translation>Тема застосунку</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="125"/>
+        <source>Reading background</source>
+        <translation>Фон під час читання</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="167"/>
+        <source>Reading</source>
+        <translation>Читання</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="178"/>
+        <source>Auto-open the e-book</source>
+        <translation>Автовідкриття електронної книги</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="179"/>
+        <source>When you continue reading, the book opens automatically with the timer running</source>
+        <translation>Під час продовження читання книга відкривається автоматично із запущеним таймером</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="193"/>
+        <source>General</source>
+        <translation>Загальні</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="209"/>
         <source>Language</source>
         <translation>Мова</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="226"/>
+        <source>Sync</source>
+        <translation>Синхронізація</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="227"/>
+        <source>Soon</source>
+        <translation>Незабаром</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="236"/>
+        <source>Privacy</source>
+        <translation>Приватність</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="245"/>
+        <source>About</source>
+        <translation>Про застосунок</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="246"/>
+        <source>v%1</source>
+        <translation>v%1</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsRow</name>
 </context>
 <context>
     <name>SqlQueryBuilder</name>
@@ -3379,25 +3492,58 @@
 <context>
     <name>Theme</name>
     <message>
-        <location filename="../qml/theme/Theme.qml" line="12"/>
+        <location filename="../qml/theme/Theme.qml" line="34"/>
         <source>Pink</source>
         <translation>Рожева</translation>
     </message>
     <message>
-        <location filename="../qml/theme/Theme.qml" line="16"/>
-        <source>Blue</source>
-        <translation>Синя</translation>
-    </message>
-    <message>
-        <location filename="../qml/theme/Theme.qml" line="20"/>
+        <location filename="../qml/theme/Theme.qml" line="35"/>
         <source>Yellow</source>
         <translation>Жовта</translation>
     </message>
     <message>
-        <location filename="../qml/theme/Theme.qml" line="24"/>
+        <location filename="../qml/theme/Theme.qml" line="36"/>
+        <source>Green</source>
+        <translation>Зелена</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="37"/>
+        <source>Blue</source>
+        <translation>Синя</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="38"/>
         <source>Purple</source>
         <translation>Фіолетова</translation>
     </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="39"/>
+        <source>Black</source>
+        <translation>Чорна</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="40"/>
+        <source>Navy</source>
+        <translation>Темно-синя</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="41"/>
+        <source>Velvet</source>
+        <translation>Оксамит</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="42"/>
+        <source>Forest</source>
+        <translation>Лісова</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="43"/>
+        <source>Plum</source>
+        <translation>Сливова</translation>
+    </message>
+</context>
+<context>
+    <name>ThemeSwatchGrid</name>
 </context>
 <context>
     <name>Toast</name>
@@ -3406,7 +3552,13 @@
     <name>ToastService</name>
 </context>
 <context>
+    <name>ToggleSwitch</name>
+</context>
+<context>
     <name>TouchTarget</name>
+</context>
+<context>
+    <name>VelvetPalette</name>
 </context>
 <context>
     <name>WelcomeHeader</name>

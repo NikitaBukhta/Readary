@@ -4,6 +4,7 @@ import QtQuick
 
 QtObject {
     component FontSizeSpec: QtObject {
+        readonly property int micro: 9
         readonly property int caption: 11
         readonly property int small: 12
         readonly property int bodySmall: 13
@@ -52,12 +53,19 @@ QtObject {
         readonly property int xl: 10
     }
 
+    component BackdropSpec: QtObject {
+        readonly property real blurMax: 64
+        readonly property real coverScrim: 0.55
+        readonly property real genreTint: 0.35
+    }
+
     readonly property real captionLetterSpacing: 0.8
 
     readonly property FontSizeSpec fontSize: FontSizeSpec {}
     readonly property FontWeightSpec fontWeight: FontWeightSpec {}
     readonly property ElevationSpec elevation: ElevationSpec {}
     readonly property OpacitySpec opacity: OpacitySpec {}
+    readonly property BackdropSpec backdrop: BackdropSpec {}
     readonly property DurationSpec duration: DurationSpec {}
     readonly property ProgressBarSpec progressBar: ProgressBarSpec {}
 }

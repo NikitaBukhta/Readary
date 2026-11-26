@@ -67,6 +67,12 @@ Page {
         }
     }
 
+    function _beginReading(): void {
+        summary.beginReading();
+        if (SettingsController.autoOpenBook && root._hasPdf && !BookController.openCurrentBookPdf())
+            ToastService.show(qsTr("Could not open the PDF."));
+    }
+
     Flickable {
         id: scroll
         anchors.fill: parent
@@ -77,6 +83,14 @@ Page {
 
         ScrollBar.vertical: ScrollBar {
             policy: ScrollBar.AlwaysOff
+        }
+
+        BookBackdrop {
+            id: backdrop
+            width: scroll.width
+            height: summary.heroBottom + root._sidePadding
+            coverSource: root._book.coverUrl
+            genre: root._book.genres.length > 0 ? root._book.genres[0] : ""
         }
 
         ColumnLayout {
@@ -116,7 +130,7 @@ Page {
                         restoreProgressDialog.open();
                     } else {
                         BookController.discardCachedProgress();
-                        summary.beginReading();
+                        root._beginReading();
                     }
                 }
             }
@@ -256,11 +270,11 @@ Page {
         cancelLabel: qsTr("Start over")
         onConfirmed: {
             BookController.restoreCachedProgress();
-            summary.beginReading();
+            root._beginReading();
         }
         onCancelled: {
             BookController.discardCachedProgress();
-            summary.beginReading();
+            root._beginReading();
         }
     }
 }

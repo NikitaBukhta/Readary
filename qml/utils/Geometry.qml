@@ -89,6 +89,17 @@ QtObject {
         readonly property int medalDot: 10
         readonly property int emojiChoice: 44
 
+        readonly property int toggleWidth: 44
+        readonly property int toggleHeight: 26
+        readonly property int toggleKnob: 20
+        readonly property int themeSwatch: 36
+        readonly property int themeSwatchRing: 2
+        readonly property int themeSwatchBand: 6
+        readonly property int radioMark: 20
+        readonly property int radioDot: 10
+        readonly property int settingsRowHeight: 52
+        readonly property int touchTarget: 44
+
         readonly property int bottomNavHeight: 68
         readonly property int bottomNavIcon: 22
     }

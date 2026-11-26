@@ -18,7 +18,7 @@ Item {
         id: track
         anchors.fill: parent
         radius: height / 2
-        color: Qt.rgba(1, 1, 1, 0.55)
+        color: Theme.primarySoft
     }
 
     Rectangle {

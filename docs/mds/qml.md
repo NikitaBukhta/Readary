@@ -43,7 +43,10 @@ qml/
       PeriodSelector.qml           Current-period chip opening an ActionMenu of Day / Week / Month / Year / All time / Custom + the dates it covers
       BooksReadCard.qml            Books read in the period: pages gained + a two-tone bar; a tap opens that book
     settingsPage/
-      SettingsPage.qml             Language picker (and future user-preference rows) — bound to SettingsController.languageModel; reached from ProfilePage, so it carries a back arrow
+      SettingsPage.qml             Theme swatches, reading background, auto-open toggle, language menu, sync/privacy placeholders, version — bound to SettingsController; reached from ProfilePage, so it carries a back arrow
+      SettingsRow.qml              Flat pressable row inside a settings card: title, optional subtitle and value, trailing slot, optional divider; Tab-focusable, Space/Enter activate, Button or RadioButton (`checkable`/`checked`) for accessibility
+      ThemeSwatchGrid.qml          `themes` split by `palette.dark` into a light and a dark 5-column grid; each cell (swatch + label, ≥ touchTarget) is an AbstractButton/RadioButton; the swatch is the palette's primary inside a band of its background; emits picked(themeId)
+      RadioMark.qml                Circle with a primary dot when `checked`
     addBookPage/
       AddBookPage.qml              Form for a hand-added book; submits to BookController.addCustomBook
       CoverPicker.qml              Tap-to-pick cover slot with a dashed placeholder (QtQuick.Dialogs FileDialog)
@@ -56,6 +59,7 @@ qml/
       ReadingProgressTimer.qml     Stopwatch (Phase enum) + end-session form; persists via BookController
       RatingsCard.qml              Two RatingTile halves separated by a divider
       RatingTile.qml               Optional label + value/total + optional StarRating row
+      BookBackdrop.qml             Behind the header, per SettingsController.readingBackground: blurred cover under a scrim, a Theme.genreColor tint for the first genre, or nothing; fades into Theme.background
       BookDetailSummary.qml        Composes BookDetailHeader/ReadingProgressCard/RatingsCard/description/actions for the book overview block
       CharacterRow.qml             Avatar + name/role; PressableSurface base
       CharactersListDelegate.qml   Wrapper around CharacterRow used as the inner ListView delegate (anchored side margins)
@@ -86,6 +90,7 @@ qml/
     input/
       AppSearchField.qml           Pill-shaped text field with magnifier glyph
       ChoiceRow.qml                Equal-width FilterChips, one of which is `current`; emits picked(value)
+      ToggleSwitch.qml             Pill on/off AbstractButton; the caller owns `checked` and flips it in onClicked (mouse, Space); CheckBox role for accessibility; off track is Theme.textMuted
       NumberStepper.qml            − value + between `from` and `to`; the form's "every N" and "N times"
       SegmentTabs.qml              Horizontally scrollable pill tabs, the selected one filled with Theme.primary; emits picked(value)
       FormField.qml                FieldLabel + filled input box; single-line or multiline, optional digits-only
@@ -121,9 +126,10 @@ qml/
       DateRangeSheet.qml           Month calendar for picking a from..to range; ISO text in and out
       ActionMenu.qml               Dropdown of actions behind a "⋮" button; items are plain objects supplied by the caller
   theme/
-    Theme.qml                      Singleton: forwards palette colors + global tokens (starColor, starColorEmpty)
+    Theme.qml                      Singleton: the 10 themes, forwards the current palette's colors + global tokens (starColor, inkOnDark, …)
     palettes/
-      PinkPalette.qml, BluePalette.qml, YellowPalette.qml, PurplePalette.qml
+      PaletteBase.qml              The palette type: every colour slot + `dark`
+      light: Pink, Yellow, Green, Blue, Purple · dark: Black, Navy, Velvet, Forest, Plum (…Palette.qml, each a PaletteBase)
   utils/
     Geometry.qml                   Singleton: spacing/radius/size/chart sub-specs
     Styles.qml                     Singleton: font sizes, weights, elevation, opacity, duration, progressBar
@@ -789,7 +795,23 @@ its original id.
 `primary`, `primarySoft`, `textPrimary`, `textSecondary`, `textMuted`,
 `divider`, `shadow`, `searchBackground`, `ringTrack`, …). Two non-palette
 tokens: `starColor` (#F59E0B amber) and `starColorEmpty` (35% alpha amber)
-— same across all four palettes (Pink/Blue/Yellow/Purple).
+— same across every palette. `inkOnDark` is a fixed white for a mark that sits
+on a coloured fill whatever the theme (the switch knob).
+
+`availableThemes` maps `SettingsController.themes` to `{ id, label, palette }`:
+the controller owns which ids exist, their order and the default, and rejects
+anything else, so there is one source of truth. Five light and five dark
+themes, each light hue paired with a dark theme of the same family (Pink ↔
+Velvet, Yellow ↔ Black's amber, Green ↔ Forest, Blue ↔ Navy, Purple ↔ Plum).
+`setTheme(id)` writes through and returns whether it took. `isDark` follows
+the palette's `dark` flag; `Main.qml` binds `Application.styleHints.colorScheme`
+to it (native title bar / system bars) and sets `palette.window`,
+`palette.highlight` and `palette.highlightedText` from the theme so Controls
+pages and text selection follow it. The dark palettes are where a colour
+inlined instead of a token shows up.
+
+`genreColor(genre)` maps a genre name (English presets or common Russian stems)
+to one of the fixed `genre*` tokens, falling back to `primary`.
 
 `Geometry` (singleton, named-component sub-specs):
 
@@ -838,7 +860,7 @@ than untyped `QtObject`).
 | [qml/pages/profilePage/ProfilePage.qml](../../qml/pages/profilePage/ProfilePage.qml) | Whole-library figures bound to `ProfileController`, plus the section list |
 | [qml/pages/goalsPage/GoalsPage.qml](../../qml/pages/goalsPage/GoalsPage.qml) | Goals list + new-goal form bound to `GoalsController` |
 | [qml/pages/readingStatisticsPage/ReadingStatisticsPage.qml](../../qml/pages/readingStatisticsPage/ReadingStatisticsPage.qml) | Whole-library statistics bound to `ReadingStatisticsController` |
-| [qml/pages/settingsPage/SettingsPage.qml](../../qml/pages/settingsPage/SettingsPage.qml) | Language picker bound to `SettingsController.languageModel` |
+| [qml/pages/settingsPage/SettingsPage.qml](../../qml/pages/settingsPage/SettingsPage.qml) | Theme, reading and language preferences bound to `SettingsController` |
 | [qml/pages/bookDetailPage/BookDetailPage.qml](../../qml/pages/bookDetailPage/BookDetailPage.qml) | Book detail page |
 | [qml/pages/bookDetailPage/ReadingProgressTimer.qml](../../qml/pages/bookDetailPage/ReadingProgressTimer.qml) | Stopwatch + end-session form, persists via `BookController` |
 | [qml/pages/bookDetailPage/ReadingHistorySection.qml](../../qml/pages/bookDetailPage/ReadingHistorySection.qml) | Finished-session journal for the current book |

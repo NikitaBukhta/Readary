@@ -9,7 +9,8 @@ with `QQmlEngine::CppOwnership`.
   model, reading-timer entry points.
 - `NavigationController` — page stack and routing.
 - `SettingsController` — façade for user preferences. Owns
-  `LanguageModel` (and any future settings models). See
+  `LanguageModel` and `FontModel`, and holds the theme, reading-background
+  and auto-open preferences itself. See
   [i18n.md](i18n.md) for the language pipeline end-to-end.
 - `BookStatisticsController` — everything the statistics page shows about the
   one book the detail page has open.
@@ -696,6 +697,31 @@ Hours are local: a morning session starts 05:00–09:59, a night one 22:00–03:
 | [src/services/dto/ChallengeDTO.hpp](../../src/services/dto/ChallengeDTO.hpp) | Stored challenge, state, metric/category enums |
 | [src/services/dto/ChallengeProgressDTO.hpp](../../src/services/dto/ChallengeProgressDTO.hpp) | Measured progress + `ChallengeSection` |
 | [src/qmltypes/ChallengeProgressObject.hpp](../../src/qmltypes/ChallengeProgressObject.hpp) | Q_GADGET wrapper for `details()` |
+
+## `SettingsController`
+
+Every user preference, each persisted to `QSettings` on write and read back in
+the constructor.
+
+### QML-visible API
+
+| Member | Kind | Purpose |
+|--------|------|---------|
+| `languageModel` | property (CONSTANT) | UI language — see [i18n.md](i18n.md) |
+| `fontModel` | property (CONSTANT) | UI font family |
+| `themes` | property (CONSTANT, QStringList) | the valid theme ids in picker order — the single source of truth; `Theme.qml` only maps each id to a label and a palette |
+| `theme` | property (R/W, string) | current id (`ui/theme`, default `defaultTheme()` = `"pink"`); an id not in `themes`, whether written or found in storage, is rejected / falls back to the default, so QML never sees an unknown id |
+| `readingBackground` | property (R/W, `ReadingBackground`) | `Genre` / `CoverBlur` / `Plain` (`reading/background`, default `CoverBlur`); an out-of-range value — written from QML as an int, or found in storage — is rejected / falls back to the default. Rendered by `BookBackdrop` behind the book page's header |
+| `autoOpenBook` | property (R/W, bool) | open the book's PDF in the platform viewer when a reading session starts (`reading/autoOpenBook`, default off, so "Start reading" keeps its old behaviour until the reader opts in) |
+| `appVersion` | property (CONSTANT, string) | `QCoreApplication::applicationVersion()`, set in `main.cpp` from the CMake project version; the About row hides the value when it is empty |
+
+### File map
+
+| File | Purpose |
+|------|---------|
+| [src/controllers/SettingsController.hpp](../../src/controllers/SettingsController.hpp) | Properties + `ReadingBackground` enum |
+| [src/controllers/SettingsController.cpp](../../src/controllers/SettingsController.cpp) | `QSettings` persistence |
+| [qml/pages/settingsPage/SettingsPage.qml](../../qml/pages/settingsPage/SettingsPage.qml) | The page bound to it |
 
 ## `NavigationController`
 

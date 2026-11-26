@@ -13,6 +13,15 @@ ApplicationWindow {
     visible: true
     title: "Readary"
     color: Theme.background
+    palette.window: Theme.background
+    palette.highlight: Theme.primary
+    palette.highlightedText: Theme.primaryContent
+
+    Binding {
+        target: Application.styleHints
+        property: "colorScheme"
+        value: Theme.isDark ? Qt.ColorScheme.Dark : Qt.ColorScheme.Light
+    }
 
     readonly property var _retranslatableLoaders: [pageLoader, bottomNavBarLoader]
 

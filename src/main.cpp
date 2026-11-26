@@ -13,6 +13,7 @@ int main(int argc, char *argv[]) {
   QGuiApplication::setOrganizationName(u"DarieszzBooks"_s);
   QGuiApplication::setOrganizationDomain(u"darieszzbooks.local"_s);
   QGuiApplication::setApplicationName(u"DarieszzBooks"_s);
+  QGuiApplication::setApplicationVersion(u"" READARY_VERSION ""_s);
 
   // Resources from a static library can be stripped by the linker; force init.
   Q_INIT_RESOURCE(db_scripts);

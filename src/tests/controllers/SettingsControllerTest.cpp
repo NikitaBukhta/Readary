@@ -3,7 +3,9 @@
 #include "models/settings/LanguageModel.hpp"
 
 #include <QMetaProperty>
+#include <QSet>
 #include <QSettings>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
 
@@ -21,6 +23,22 @@ private slots:
   void models_areStableAcrossReads();
   void languageModel_startsOnTheStoredLanguage();
   void fontModel_startsOnTheStoredFont();
+
+  void themes_listFiveLightThenFiveDarkIds();
+  void theme_defaultsToTheFirstListedTheme();
+  void theme_persistsAcrossInstances();
+  void theme_notifiesOnlyOnChange();
+  void theme_rejectsAnUnknownId();
+  void theme_fallsBackOnAnUnknownStoredId();
+  void readingBackground_defaultsToCoverBlur();
+  void readingBackground_persistsAcrossInstances();
+  void readingBackground_notifiesOnlyOnChange();
+  void readingBackground_rejectsAnOutOfRangeValue();
+  void readingBackground_fallsBackOnAnUnknownStoredValue_data();
+  void readingBackground_fallsBackOnAnUnknownStoredValue();
+  void autoOpenBook_defaultsToOff();
+  void autoOpenBook_persistsAcrossInstances();
+  void autoOpenBook_notifiesOnlyOnChange();
 };
 
 void SettingsControllerTest::initTestCase() {
@@ -91,6 +109,151 @@ void SettingsControllerTest::fontModel_startsOnTheStoredFont() {
   SettingsController controller;
 
   QCOMPARE(controller.fontModel()->current(), readary::models::FontModel::Code::NotoColorEmoji);
+}
+
+void SettingsControllerTest::themes_listFiveLightThenFiveDarkIds() {
+  const QStringList themes = SettingsController::themes();
+
+  QCOMPARE(themes.size(), 10);
+  QCOMPARE(themes.first(), SettingsController::defaultTheme());
+  QCOMPARE(QSet<QString>(themes.cbegin(), themes.cend()).size(), themes.size());
+}
+
+void SettingsControllerTest::theme_defaultsToTheFirstListedTheme() {
+  const SettingsController controller;
+
+  QCOMPARE(controller.theme(), QStringLiteral("pink"));
+}
+
+void SettingsControllerTest::theme_persistsAcrossInstances() {
+  {
+    SettingsController controller;
+    controller.setTheme(QStringLiteral("navy"));
+  }
+
+  const SettingsController reopened;
+
+  QCOMPARE(reopened.theme(), QStringLiteral("navy"));
+}
+
+void SettingsControllerTest::theme_notifiesOnlyOnChange() {
+  SettingsController controller;
+  const QSignalSpy spy(&controller, &SettingsController::themeChanged);
+
+  controller.setTheme(QStringLiteral("forest"));
+  controller.setTheme(QStringLiteral("forest"));
+
+  QCOMPARE(spy.count(), 1);
+}
+
+void SettingsControllerTest::theme_rejectsAnUnknownId() {
+  SettingsController controller;
+  controller.setTheme(QStringLiteral("plum"));
+  const QSignalSpy spy(&controller, &SettingsController::themeChanged);
+
+  controller.setTheme(QStringLiteral("mint"));
+  controller.setTheme({});
+
+  QCOMPARE(controller.theme(), QStringLiteral("plum"));
+  QCOMPARE(spy.count(), 0);
+}
+
+void SettingsControllerTest::theme_fallsBackOnAnUnknownStoredId() {
+  {
+    QSettings settings;
+    settings.setValue("ui/theme", "mint");
+    settings.sync();
+  }
+
+  const SettingsController controller;
+
+  QCOMPARE(controller.theme(), SettingsController::defaultTheme());
+}
+
+void SettingsControllerTest::readingBackground_defaultsToCoverBlur() {
+  const SettingsController controller;
+
+  QCOMPARE(controller.readingBackground(), SettingsController::ReadingBackground::CoverBlur);
+}
+
+void SettingsControllerTest::readingBackground_persistsAcrossInstances() {
+  {
+    SettingsController controller;
+    controller.setReadingBackground(SettingsController::ReadingBackground::Genre);
+  }
+
+  const SettingsController reopened;
+
+  QCOMPARE(reopened.readingBackground(), SettingsController::ReadingBackground::Genre);
+}
+
+void SettingsControllerTest::readingBackground_notifiesOnlyOnChange() {
+  SettingsController controller;
+  const QSignalSpy spy(&controller, &SettingsController::readingBackgroundChanged);
+
+  controller.setReadingBackground(SettingsController::ReadingBackground::Plain);
+  controller.setReadingBackground(SettingsController::ReadingBackground::Plain);
+
+  QCOMPARE(spy.count(), 1);
+}
+
+void SettingsControllerTest::readingBackground_rejectsAnOutOfRangeValue() {
+  SettingsController controller;
+  const QSignalSpy spy(&controller, &SettingsController::readingBackgroundChanged);
+
+  controller.setProperty("readingBackground", 3);
+  controller.setProperty("readingBackground", 200);
+
+  QCOMPARE(controller.readingBackground(), SettingsController::ReadingBackground::CoverBlur);
+  QCOMPARE(spy.count(), 0);
+}
+
+void SettingsControllerTest::readingBackground_fallsBackOnAnUnknownStoredValue_data() {
+  QTest::addColumn<QVariant>("stored");
+
+  QTest::newRow("too large") << QVariant{42};
+  QTest::newRow("negative") << QVariant{-1};
+  QTest::newRow("not a number") << QVariant{QStringLiteral("blur")};
+}
+
+void SettingsControllerTest::readingBackground_fallsBackOnAnUnknownStoredValue() {
+  QFETCH(QVariant, stored);
+  {
+    QSettings settings;
+    settings.setValue("reading/background", stored);
+    settings.sync();
+  }
+
+  const SettingsController controller;
+
+  QCOMPARE(controller.readingBackground(), SettingsController::ReadingBackground::CoverBlur);
+}
+
+void SettingsControllerTest::autoOpenBook_defaultsToOff() {
+  const SettingsController controller;
+
+  QVERIFY(!controller.autoOpenBook());
+}
+
+void SettingsControllerTest::autoOpenBook_persistsAcrossInstances() {
+  {
+    SettingsController controller;
+    controller.setAutoOpenBook(true);
+  }
+
+  const SettingsController reopened;
+
+  QVERIFY(reopened.autoOpenBook());
+}
+
+void SettingsControllerTest::autoOpenBook_notifiesOnlyOnChange() {
+  SettingsController controller;
+  const QSignalSpy spy(&controller, &SettingsController::autoOpenBookChanged);
+
+  controller.setAutoOpenBook(true);
+  controller.setAutoOpenBook(true);
+
+  QCOMPARE(spy.count(), 1);
 }
 
 QTEST_GUILESS_MAIN(SettingsControllerTest)

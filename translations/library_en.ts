@@ -109,7 +109,13 @@
     </message>
 </context>
 <context>
+    <name>BlackPalette</name>
+</context>
+<context>
     <name>BluePalette</name>
+</context>
+<context>
+    <name>BookBackdrop</name>
 </context>
 <context>
     <name>BookCharactersModel</name>
@@ -286,97 +292,98 @@
     </message>
     <message>
         <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="56"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="73"/>
         <source>Could not open the PDF.</source>
         <translation>Could not open the PDF.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="183"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="197"/>
         <source>Move to Want to Read?</source>
         <translation>Move to Want to Read?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="184"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="198"/>
         <source>You are currently reading this book. Moving it to Want to Read resets your reading progress. Your current progress is saved and can be restored the next time you start reading.</source>
         <translation>You are currently reading this book. Moving it to Want to Read resets your reading progress. Your current progress is saved and can be restored the next time you start reading.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="185"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="199"/>
         <source>Move anyway</source>
         <translation>Move anyway</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="186"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="200"/>
         <source>Keep reading</source>
         <translation>Keep reading</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="195"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="209"/>
         <source>Delete this session?</source>
         <translation>Delete this session?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="196"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="210"/>
         <source>The entry disappears from your reading history. Your current page stays where it is.</source>
         <translation>The entry disappears from your reading history. Your current page stays where it is.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="197"/>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="239"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="211"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="253"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="216"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="230"/>
         <source>Choose a PDF</source>
         <translation>Choose a PDF</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="217"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="231"/>
         <source>PDF documents (*.pdf)</source>
         <translation>PDF documents (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="226"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="240"/>
         <source>Remove this PDF?</source>
         <translation>Remove this PDF?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="227"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="241"/>
         <source>The file is deleted from the app's storage. The book itself, your progress and the cover all stay as they are.</source>
         <translation>The file is deleted from the app's storage. The book itself, your progress and the cover all stay as they are.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="228"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="242"/>
         <source>Remove</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="237"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="251"/>
         <source>Delete this book?</source>
         <translation>Delete this book?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="238"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="252"/>
         <source>The book leaves your library for good, together with its characters, genres, reading history and any PDF you attached. Books you added yourself cannot be found again online.</source>
         <translation>The book leaves your library for good, together with its characters, genres, reading history and any PDF you attached. Books you added yourself cannot be found again online.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="253"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="267"/>
         <source>Restore previous progress?</source>
         <translation>Restore previous progress?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="254"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="268"/>
         <source>It looks like you were reading this book before. Restore your saved progress, or start over from the beginning?</source>
         <translation>It looks like you were reading this book before. Restore your saved progress, or start over from the beginning?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="255"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="269"/>
         <source>Restore</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="256"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailPage.qml" line="270"/>
         <source>Start over</source>
         <translation>Start over</translation>
     </message>
@@ -384,37 +391,37 @@
 <context>
     <name>BookDetailSummary</name>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="41"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="42"/>
         <source>Read again</source>
         <translation>Read again</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="43"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="44"/>
         <source>Continue reading</source>
         <translation>Continue reading</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="45"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="46"/>
         <source>Start reading</source>
         <translation>Start reading</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="90"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="91"/>
         <source>Description</source>
         <translation>Description</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="119"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="120"/>
         <source>Want to read</source>
         <translation>Want to read</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="128"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="129"/>
         <source>Want to buy</source>
         <translation>Want to buy</translation>
     </message>
     <message>
-        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="137"/>
+        <location filename="../qml/pages/bookDetailPage/BookDetailSummary.qml" line="138"/>
         <source>Statistics</source>
         <translation>Statistics</translation>
     </message>
@@ -1494,22 +1501,32 @@
 <context>
     <name>ChallengesPage</name>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="36"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="47"/>
         <source>Challenge accepted!</source>
         <translation>Challenge accepted!</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="38"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="49"/>
         <source>Could not create the challenge</source>
         <translation>Could not create the challenge</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="105"/>
-        <source>Challenges</source>
-        <translation>Challenges</translation>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="67"/>
+        <source>Completed · %1</source>
+        <translation>Completed · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="69"/>
+        <source>Time is up · %1</source>
+        <translation>Time is up · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="71"/>
+        <source>In progress · %1</source>
+        <translation>In progress · %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="195"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="137"/>
         <source>%n new achievement(s) unlocked!</source>
         <translation>
             <numerusform>%n new achievement unlocked!</numerusform>
@@ -1517,57 +1534,47 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="205"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="147"/>
         <source>Got it</source>
         <translation>Got it</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="220"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="162"/>
         <source>All</source>
         <translation>All</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="224"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="166"/>
         <source>Built-in</source>
         <translation>Built-in</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="170"/>
         <source>Mine · %1</source>
         <translation>Mine · %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="228"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="170"/>
         <source>Mine</source>
         <translation>Mine</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="277"/>
-        <source>In progress · %1</source>
-        <translation>In progress · %1</translation>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="238"/>
+        <source>Challenges</source>
+        <translation>Challenges</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="292"/>
-        <source>Completed · %1</source>
-        <translation>Completed · %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="307"/>
-        <source>Time is up · %1</source>
-        <translation>Time is up · %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="335"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="370"/>
         <source>Delete this challenge?</source>
         <translation>Delete this challenge?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="336"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="371"/>
         <source>Its progress goes with it. Your books and reading sessions stay in the library.</source>
         <translation>Its progress goes with it. Your books and reading sessions stay in the library.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="337"/>
+        <location filename="../qml/pages/challengesPage/ChallengesPage.qml" line="372"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
@@ -1776,6 +1783,9 @@
 </context>
 <context>
     <name>FontModelTest</name>
+</context>
+<context>
+    <name>ForestPalette</name>
 </context>
 <context>
     <name>FormField</name>
@@ -2204,42 +2214,42 @@
 <context>
     <name>GoalsPage</name>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="29"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="27"/>
         <source>Goal created</source>
         <translation>Goal created</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="31"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="29"/>
         <source>Could not create the goal</source>
         <translation>Could not create the goal</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="93"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="92"/>
         <source>Goals</source>
         <translation>Goals</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="158"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="168"/>
         <source>Current goals</source>
         <translation>Current goals</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="173"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="183"/>
         <source>Past goals</source>
         <translation>Past goals</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="196"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="210"/>
         <source>Delete this goal?</source>
         <translation>Delete this goal?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="197"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="211"/>
         <source>Its progress is not lost — books and reading sessions stay in your library.</source>
         <translation>Its progress is not lost — books and reading sessions stay in your library.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="198"/>
+        <location filename="../qml/pages/goalsPage/GoalsPage.qml" line="212"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
@@ -2255,6 +2265,9 @@
 </context>
 <context>
     <name>GoogleTranslatorTest</name>
+</context>
+<context>
+    <name>GreenPalette</name>
 </context>
 <context>
     <name>IBookNetSearchAPI</name>
@@ -2310,12 +2323,12 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="25"/>
+        <location filename="../qml/Main.qml" line="34"/>
         <source>Achievement unlocked: %1</source>
         <translation>Achievement unlocked: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Main.qml" line="27"/>
+        <location filename="../qml/Main.qml" line="36"/>
         <source>Achievement unlocked: %1 and %n more</source>
         <translation>
             <numerusform>Achievement unlocked: %1 and %n more</numerusform>
@@ -2323,7 +2336,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="78"/>
+        <location filename="../qml/Main.qml" line="87"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
@@ -2369,6 +2382,9 @@
 </context>
 <context>
     <name>NavigationControllerTest</name>
+</context>
+<context>
+    <name>NavyPalette</name>
 </context>
 <context>
     <name>NewChallengeForm</name>
@@ -2781,6 +2797,9 @@
     <name>PagesBarChart</name>
 </context>
 <context>
+    <name>PaletteBase</name>
+</context>
+<context>
     <name>PdfDocumentInfo</name>
 </context>
 <context>
@@ -2850,6 +2869,9 @@
 </context>
 <context>
     <name>PinkPalette</name>
+</context>
+<context>
+    <name>PlumPalette</name>
 </context>
 <context>
     <name>PressableSurface</name>
@@ -2941,6 +2963,9 @@
 </context>
 <context>
     <name>QmlSingletonWiringTest</name>
+</context>
+<context>
+    <name>RadioMark</name>
 </context>
 <context>
     <name>RangeField</name>
@@ -3270,15 +3295,103 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="41"/>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="15"/>
+        <source>By genre</source>
+        <translation>By genre</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="16"/>
+        <source>The background is picked automatically</source>
+        <translation>The background is picked automatically</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="20"/>
+        <source>Blurred cover</source>
+        <translation>Blurred cover</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="21"/>
+        <source>A blurred cover as the background</source>
+        <translation>A blurred cover as the background</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="25"/>
+        <source>No background</source>
+        <translation>No background</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="26"/>
+        <source>Only the theme's own background</source>
+        <translation>Only the theme's own background</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="77"/>
         <source>Settings</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="55"/>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="106"/>
+        <source>App theme</source>
+        <translation>App theme</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="125"/>
+        <source>Reading background</source>
+        <translation>Reading background</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="167"/>
+        <source>Reading</source>
+        <translation>Reading</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="178"/>
+        <source>Auto-open the e-book</source>
+        <translation>Auto-open the e-book</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="179"/>
+        <source>When you continue reading, the book opens automatically with the timer running</source>
+        <translation>When you continue reading, the book opens automatically with the timer running</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="193"/>
+        <source>General</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="209"/>
         <source>Language</source>
         <translation>Language</translation>
     </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="226"/>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="227"/>
+        <source>Soon</source>
+        <translation>Soon</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="236"/>
+        <source>Privacy</source>
+        <translation>Privacy</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="245"/>
+        <source>About</source>
+        <translation>About</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/settingsPage/SettingsPage.qml" line="246"/>
+        <source>v%1</source>
+        <translation>v%1</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsRow</name>
 </context>
 <context>
     <name>SqlQueryBuilder</name>
@@ -3325,25 +3438,58 @@
 <context>
     <name>Theme</name>
     <message>
-        <location filename="../qml/theme/Theme.qml" line="12"/>
+        <location filename="../qml/theme/Theme.qml" line="34"/>
         <source>Pink</source>
         <translation>Pink</translation>
     </message>
     <message>
-        <location filename="../qml/theme/Theme.qml" line="16"/>
-        <source>Blue</source>
-        <translation>Blue</translation>
-    </message>
-    <message>
-        <location filename="../qml/theme/Theme.qml" line="20"/>
+        <location filename="../qml/theme/Theme.qml" line="35"/>
         <source>Yellow</source>
         <translation>Yellow</translation>
     </message>
     <message>
-        <location filename="../qml/theme/Theme.qml" line="24"/>
+        <location filename="../qml/theme/Theme.qml" line="36"/>
+        <source>Green</source>
+        <translation>Green</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="37"/>
+        <source>Blue</source>
+        <translation>Blue</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="38"/>
         <source>Purple</source>
         <translation>Purple</translation>
     </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="39"/>
+        <source>Black</source>
+        <translation>Black</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="40"/>
+        <source>Navy</source>
+        <translation>Navy</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="41"/>
+        <source>Velvet</source>
+        <translation>Velvet</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="42"/>
+        <source>Forest</source>
+        <translation>Forest</translation>
+    </message>
+    <message>
+        <location filename="../qml/theme/Theme.qml" line="43"/>
+        <source>Plum</source>
+        <translation>Plum</translation>
+    </message>
+</context>
+<context>
+    <name>ThemeSwatchGrid</name>
 </context>
 <context>
     <name>Toast</name>
@@ -3352,7 +3498,13 @@
     <name>ToastService</name>
 </context>
 <context>
+    <name>ToggleSwitch</name>
+</context>
+<context>
     <name>TouchTarget</name>
+</context>
+<context>
+    <name>VelvetPalette</name>
 </context>
 <context>
     <name>WelcomeHeader</name>

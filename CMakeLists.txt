@@ -202,6 +202,7 @@ endif()
 
 qt_add_executable(Readary ${_APP_SOURCES})
 target_link_libraries(Readary PRIVATE ReadaryCore)
+target_compile_definitions(Readary PRIVATE READARY_VERSION="${PROJECT_VERSION}")
 
 # ---------------------------------------------------------------------------
 # Target properties
