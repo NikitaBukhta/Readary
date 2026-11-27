@@ -22,6 +22,7 @@ python bootstrap.py test               # build + run all autotests
 python bootstrap.py test -k BookTable  # only suites matching a regex
 python bootstrap.py test -l            # list registered suites, run none
 python bootstrap.py package            # build an Inno Setup installer
+python bootstrap.py package -d android # signed release APKs: one per ABI + universal → dist/android/
 ```
 
 - Add `--release` to `bootstrap`/`compile`/`run` for a release build.

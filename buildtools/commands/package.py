@@ -1,6 +1,7 @@
 import shutil
 from pathlib import Path
 
+from buildtools.commands.android_package import AndroidBuilder, AndroidPackager
 from buildtools.commands.base import Command
 from buildtools.config import ProjectConfig
 from buildtools.errors import BuildError, ToolNotFoundError
@@ -16,23 +17,25 @@ QT_QML_DIRS = ["QtCore", "QtQml", "QtQuick"]
 
 
 class PackageCommand(Command):
-    """Builds a release, stages files, and creates an Inno Setup installer."""
+    """Windows: stages a release build into an Inno Setup installer.
+    Android: builds, aligns and signs release APKs (per ABI + universal)."""
 
     name = "package"
-    summary = "Create installer (Inno Setup)"
+    summary = "Create installer (Inno Setup) or signed Android APKs"
 
-    def __init__(self, config: ProjectConfig, shell: Shell):
+    def __init__(self, config: ProjectConfig, shell: Shell,
+                 build_android: AndroidBuilder | None = None):
         self.config = config
         self.shell = shell
+        self.build_android = build_android
         self.staging_dir = config.project_dir / "staging"
 
     def execute(self) -> None:
         if self.config.is_android:
-            raise BuildError(
-                "`package` builds a Windows installer. The Android equivalent "
-                "is the APK produced by:\n"
-                "  python bootstrap.py compile -d android --release"
-            )
+            if self.build_android is None:
+                raise BuildError("Android packaging needs a build step.")
+            AndroidPackager(self.config, self.shell, self.build_android).execute()
+            return
         self._check_release()
         iscc = self._find_iscc()
         self._prepare_staging()

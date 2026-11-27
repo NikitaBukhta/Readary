@@ -101,12 +101,20 @@ class CommandRegistry:
             "translate": TranslateCommand(
                 self.config, self.shell, self._venv_mgr, self._linguist,
             ),
-            "package": PackageCommand(self.config, self.shell),
+            "package": PackageCommand(self.config, self.shell,
+                                      build_android=_build_android_config),
             "clean": CleanCommand(self.config),
             "clean-cache": CleanCacheCommand(self.config),
         }
         commands["help"] = HelpCommand(self.config, self.shell, commands)
         return commands
+
+
+def _build_android_config(config: ProjectConfig) -> None:
+    """Bootstrap (idempotent) and compile one Android config, for `package`."""
+    commands = CommandRegistry(config).build()
+    commands["bootstrap"].execute()
+    commands["compile"].execute()
 
 
 class CLI:
@@ -216,9 +224,11 @@ class CLI:
         )
 
         subs.add_parser(
-            "package", parents=[help_parser],
+            "package", parents=[help_parser, target_parser],
             add_help=False,
-            help="Create installer (Inno Setup)",
+            help="Create installer (Inno Setup); with -d android, signed "
+                 "release APKs per ABI plus a universal one into dist/android "
+                 "(default: every ABI, narrow with --abi)",
         )
 
         p_test = subs.add_parser(
@@ -341,6 +351,11 @@ class CLI:
             kwargs["python_tests"] = True
 
         command_name = args.command or "help"
+
+        # `package -d android` ships every architecture unless told otherwise.
+        if (command_name == "package" and kwargs.get("target") == "android"
+                and "android_abis" not in kwargs):
+            kwargs["android_abis"] = SUPPORTED_ANDROID_ABIS
 
         if getattr(args, "all_configs", False) and not args.help:
             self._run_all(command_name, kwargs)

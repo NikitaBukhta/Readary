@@ -77,6 +77,8 @@ python bootstrap.py package
 ```
 
 Inno Setup will be installed automatically if not found on the system.
+For signed Android APKs, see
+[Installable APKs](#installable-apks-package--d-android).
 
 ## Android
 
@@ -185,6 +187,44 @@ Resulting APK lives at:
 ```text
 build/android-{debug,release}/android-build/build/outputs/apk/{debug,release}/*.apk
 ```
+
+### Installable APKs (`package -d android`)
+
+`compile` leaves the release APK unsigned, which Android refuses to install.
+`package` builds, aligns (`zipalign`) and signs (`apksigner`) release APKs in
+one go:
+
+```bash
+python bootstrap.py package -d android                       # every ABI
+python bootstrap.py package -d android --abi arm64-v8a x86_64 # a subset
+```
+
+It builds one APK per ABI plus, when more than one ABI is asked for, a
+universal APK holding all of them (about four times the size; Android picks
+the right slice at install time). Each config is bootstrapped first if
+needed. Output:
+
+```text
+dist/android/Readary-<version>-arm64-v8a.apk
+dist/android/Readary-<version>-armeabi-v7a.apk
+dist/android/Readary-<version>-x86_64.apk
+dist/android/Readary-<version>-x86.apk
+dist/android/Readary-<version>-universal.apk
+```
+
+By default the APKs are signed with the Android debug key
+(`~/.android/debug.keystore`, created if missing), which is fine for
+sideloading but not for Google Play. To sign with a release key, set all four:
+
+```bash
+READARY_KEYSTORE=path/to/release.jks
+READARY_KEY_ALIAS=readary
+READARY_KEYSTORE_PASSWORD=...
+READARY_KEY_PASSWORD=...
+```
+
+Passwords go to `apksigner` as `env:` references, so they never appear on
+the command line or in the build log.
 
 ## Clean
 
