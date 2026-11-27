@@ -92,10 +92,10 @@ operating system itself is downloaded automatically:
 | :--------------------------------- | :----------------------------- | :------------------- |
 | JDK                                | Eclipse Temurin (Adoptium API) | 17                   |
 | Android command-line tools         | `dl.google.com`                | 11076708             |
-| Android platform                   | `sdkmanager`                   | API 34               |
-| Android build-tools                | `sdkmanager`                   | 34.0.0               |
-| Android NDK                        | `sdkmanager`                   | r26b (26.1.10909125) |
-| Qt for Android (host + arm64-v8a)  | `aqtinstall`                   | 6.8.0                |
+| Android platform                   | `sdkmanager`                   | API 36               |
+| Android build-tools                | `sdkmanager`                   | 36.0.0               |
+| Android NDK                        | `sdkmanager`                   | r27c (27.2.12479018) |
+| Qt for Android (host + arm64-v8a)  | `aqtinstall`                   | 6.10.2               |
 
 Everything lands under `~/vcpkg_install_deps/android/` so it never
 mixes with the desktop vcpkg tree.
@@ -165,7 +165,7 @@ one **fat APK** with `lib/<abi>/...` per slice — Android picks the
 right one at install time. The first ABI in the list doubles as Qt's
 toolchain anchor; ordering is otherwise irrelevant. Each ABI adds
 ~200 MB of Qt download under
-`~/vcpkg_install_deps/android/qt/6.8.0/android_<abi>/`.
+`~/vcpkg_install_deps/android/qt/6.10.2/android_<abi>/`.
 
 Each ABI combo has its own build directory
 (`build/android-debug-arm64-v8a/`, `build/android-debug-arm64-v8a_x86_64/`,
@@ -176,8 +176,17 @@ must be invoked with the same `--abi` set as the matching `bootstrap`.
 ### What's targeted by default
 
 - **ABI**: `arm64-v8a` (override via `--abi`, see above).
-- **Min SDK**: API 23 (Android 6.0) — Qt 6.8's lower bound.
-- **Target SDK**: API 34.
+- **Min SDK**: API 28 (Android 9) — Qt 6.10's lower bound.
+- **Target SDK**: API 36. Qt for Android matches the desktop Qt (6.10.2);
+  Qt 6.8.0 crashed at startup on Android 17 (screen DPI read as 0, text
+  layout divided by it).
+- **Gradle**: `android/build.gradle` overrides Qt's template only to set
+  `jniLibs.useLegacyPackaging = true`, so native libs are compressed in the
+  APK (~40 MB instead of ~90 MB per ABI; Android extracts them on install).
+  When bumping Qt, re-copy it from
+  `~/vcpkg_install_deps/android/qt/<ver>/android_<abi>/src/android/templates/build.gradle`
+  and re-add that block. The manifest next to it is the same template plus
+  the `INTERNET` permission.
 - **Package**: `org.qtproject.example.Readary` (Qt's default
   template). Override via a custom `AndroidManifest.xml` and
   `QT_ANDROID_PACKAGE_SOURCE_DIR` if you need a different application id.

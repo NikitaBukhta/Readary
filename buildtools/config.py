@@ -4,12 +4,15 @@ import platform
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# Pinned to Qt 6.8 — bumping requires `bootstrap -d android` rerun.
-ANDROID_QT_VERSION = "6.8.0"
-ANDROID_NDK_VERSION = "26.1.10909125"  # r26b
-ANDROID_PLATFORM_API = "34"
-ANDROID_BUILD_TOOLS_VERSION = "34.0.0"
-ANDROID_MIN_SDK = "23"
+# Matches the desktop (vcpkg) Qt. Qt 6.8.0 crashed on Android 17: its screen
+# DPI read as 0 and text layout divided by it. NDK / platform / build-tools are
+# the ones Qt 6.10 for Android is built and documented against. Bumping
+# requires a `bootstrap -d android` rerun.
+ANDROID_QT_VERSION = "6.10.2"
+ANDROID_NDK_VERSION = "27.2.12479018"  # r27c
+ANDROID_PLATFORM_API = "36"
+ANDROID_BUILD_TOOLS_VERSION = "36.0.0"
+ANDROID_MIN_SDK = "28"
 JDK_FEATURE_VERSION = "17"  # Gradle 8.x requirement
 
 SUPPORTED_ANDROID_ABIS = ("arm64-v8a", "armeabi-v7a", "x86_64", "x86")

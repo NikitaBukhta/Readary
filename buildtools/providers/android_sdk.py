@@ -19,7 +19,7 @@ from buildtools.shell import Shell
 
 
 class AndroidSdkProvider(ToolProvider):
-    """Installs Android cmdline-tools then sdkmanager-installs platform/build-tools/NDK for Qt 6.8."""
+    """Installs Android cmdline-tools then sdkmanager-installs platform/build-tools/NDK for Qt 6.10."""
 
     # cmdline-tools self-updates via sdkmanager, so this is just a bootstrap version.
     _CMDLINE_TOOLS_BUILD = "11076708"

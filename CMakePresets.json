@@ -49,7 +49,7 @@
     {
       "name": "android",
       "hidden": true,
-      "displayName": "Android (Qt 6.8, aqt)",
+      "displayName": "Android (Qt 6.10, aqt)",
       "description": "Cross-compile for Android using Qt for Android + NDK",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
@@ -70,7 +70,7 @@
           "type": "PATH",
           "value": "$env{ANDROID_NDK_ROOT}"
         },
-        "ANDROID_PLATFORM": "android-23",
+        "ANDROID_PLATFORM": "android-28",
         "ENABLE_ANALYZE": "OFF",
         "BUILD_TESTS": "OFF",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"

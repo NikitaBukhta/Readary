@@ -14,7 +14,7 @@ from buildtools.venv_manager import VenvManager
 class AqtProvider(ToolProvider):
     """Installs host Qt (for moc/rcc/qmltyperegistrar) and per-ABI Android Qt via aqtinstall."""
 
-    # Qt 6.8 bundles qtdeclarative in both base archives; passing it explicitly errors out.
+    # Qt 6.8+ bundles qtdeclarative in both base archives; passing it explicitly errors out.
     # Qt PDF is a separate module in the Qt installer (it ships in the
     # qtwebengine repo but does not pull the browser in). aqt serves it for the
     # desktop host only — asking for it on Android fails the whole install —
